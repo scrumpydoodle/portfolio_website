@@ -1,6 +1,11 @@
 # Oliver Wreford portfolio: notes for Claude
 
-Status: setup in progress (started 2026-12-14). Hosting chosen: Cloudflare Pages connected to this private GitHub repo (scrumpydoodle/portfolio_website), auto-deploying from `main`. Cloudflare not connected yet. Full workflow to be written once hosting is live.
+Status: LIVE since 2026-12-14 at https://oliver-wreford.owreford.workers.dev (free). Full workflow docs still to be written.
+
+## Hosting
+- Cloudflare **Workers with static assets** (not Pages: the dashboard flow created a Worker via Workers Builds; this is Cloudflare's recommended path and is free for static files). Worker name: oliver-wreford, on Ollie's Cloudflare account (subdomain owreford.workers.dev).
+- Connected to this private GitHub repo (scrumpydoodle/portfolio_website). Every push to `main` builds and deploys to the live site automatically (deploy command `npx wrangler deploy`). Pushing to `main` = publishing: only after Ollie says "Publish".
+- Settings are pinned in wrangler.jsonc at the repo root (assets.directory = public, so docs are never served). preview_urls is on: non-main branches should get a private preview URL (verify on first use).
 
 ## Source of truth
 - The GitHub repo is the master copy. Claude edits it from a cloud session (add_repo scrumpydoodle/portfolio_website with push access, then clone).
