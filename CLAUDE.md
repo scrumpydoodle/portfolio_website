@@ -1,15 +1,31 @@
 # Oliver Wreford portfolio: notes for Claude
 
-Status: LIVE since 2026-12-14 at https://oliver-wreford.owreford.workers.dev (free). Full workflow docs still to be written.
+Status: LIVE since 2026-12-14 at https://oliver-wreford.owreford.workers.dev (free). Setup complete. Ollie's plain-English guide: `HOW TO UPDATE MY WEBSITE.md` (keep it in sync if the setup changes).
 
 ## Hosting
 - Cloudflare **Workers with static assets** (not Pages: the dashboard flow created a Worker via Workers Builds; this is Cloudflare's recommended path and is free for static files). Worker name: oliver-wreford, on Ollie's Cloudflare account (subdomain owreford.workers.dev).
 - Connected to this private GitHub repo (scrumpydoodle/portfolio_website). Every push to `main` builds and deploys to the live site automatically (deploy command `npx wrangler deploy`). Pushing to `main` = publishing: only after Ollie says "Publish".
 - Settings are pinned in wrangler.jsonc at the repo root (assets.directory = public, so docs are never served).
 - Previews: non-main branches build with `npx wrangler preview` (beta), which REQUIRES `"previews": {}` in wrangler.jsonc. Preview URL = https://<branch-name>-oliver-wreford.owreford.workers.dev (verified 2026-12-14 with branch share-preview). Preview links are unlisted, not password-protected; robots noindex stays on.
-- A second Worker, `portfolio-website`, is also connected to the repo (leftover from Ollie's first setup attempt). It builds on every push; its branch builds fail. Ask Ollie before deleting it.
+- A leftover second Worker, `portfolio-website`, was deleted with Ollie's approval on 2026-12-14. `oliver-wreford` is the only Worker.
 - Ollie is signed in to Cloudflare in the Claude desktop app's built-in browser. To read a build log: get the build id from GitHub check-runs (`gh api repos/scrumpydoodle/portfolio_website/commits/<sha>/check-runs`), open any dash.cloudflare.com page, then fetch `/api/v4/accounts/ca6f2a39080aad18ff44b0d64e2f6df2/builds/builds/<build-id>/logs` from the page with javascript_tool.
+- To check a publish: list builds with `/api/v4/accounts/ca6f2a39080aad18ff44b0d64e2f6df2/builds/workers/ee6f4fd23bdb4ff78724290d7c87a87c/builds?per_page=6` (oliver-wreford's build trigger id) from a dash.cloudflare.com page. GitHub check-runs may show only the earlier branch preview build when main is fast-forwarded to the same commit. Free plan runs one build at a time.
+- Publish log: 2026-12-14 link-sharing previews + favicon (commit c1a79fa). Previous live version: 0d1d0eb.
 - Pushing git tags is blocked by the session's git proxy (HTTP 403); use branches/commits as restore points instead.
+
+## Change workflow (agreed with Ollie, follow every time)
+1. Understand the request; ask only if genuinely ambiguous. Never invent facts about his experience or achievements.
+2. Recoverable version: current `main` commit is the restore point (note its hash in the Publish log below). For big changes also save a dated zip of public/ to the Mac backups/ folder.
+3. Create a branch with a short lowercase-hyphen name (it becomes the preview URL), make the edits in public/, commit with a plain-English message, push the branch.
+4. Wait for the preview build (GitHub check-runs, or Cloudflare builds API), then open https://<branch>-oliver-wreford.owreford.workers.dev in the built-in browser.
+5. Check every page + images on desktop and with resize_window preset mobile (reset to desktop after). Check console errors for JS changes.
+6. Send Ollie the preview link; iterate on the same branch for revisions.
+7. Wait for an explicit "Publish". Never push to main before that.
+8. Publish: `git checkout main && git merge --ff-only <branch> && git push origin main` (use -c push.negotiate=true).
+9. Verify live: build finished (Cloudflare builds API) and every page/image returns 200 with the change present.
+10. Add a line to the Publish log below; refresh the Mac copy of public/ (device_commit_files) and CLAUDE.md. Tell Ollie how to undo.
+Undo/restore: branch from main, `git revert` the unwanted commit(s) (or `git checkout <old-hash> -- public`), preview, then publish as above. Never force-push main.
+Docs-only edits (CLAUDE.md, the guide, wrangler comments) may go straight to main: they don't change the website, but they do trigger a redeploy of identical files.
 
 ## Source of truth
 - The GitHub repo is the master copy. Claude edits it from a cloud session (add_repo scrumpydoodle/portfolio_website with push access, then clone).
@@ -18,7 +34,7 @@ Status: LIVE since 2026-12-14 at https://oliver-wreford.owreford.workers.dev (fr
 ## Project layout (repo root, mirrored on Ollie's Mac)
 - public/ : the website itself. Only this folder is ever published.
 - backups/ (Mac only, not in repo): dated zip backups. "2026-12-14 Original upload.zip" is the untouched original.
-- CLAUDE.md, HOW TO UPDATE MY WEBSITE.md (to come): docs, never inside public/.
+- CLAUDE.md, HOW TO UPDATE MY WEBSITE.md, wrangler.jsonc, .gitignore: repo root, never inside public/.
 
 ## How the site is built
 - Plain static HTML/CSS/JS, no build step. Looks like an export from Google Sites (class names like duRjpb, FdCeP, inline font styles).
@@ -28,7 +44,7 @@ Status: LIVE since 2026-12-14 at https://oliver-wreford.owreford.workers.dev (fr
 - "Animations" are 13 animated WebP files (slingshot-demo-*, nfl-rivals-03/08/12-16, slingshot-06). Largest is ~7 MB; all files well under Cloudflare's 25 MiB limit. Total ~45 MB, 76 files.
 - Every page has <meta name="robots" content="noindex, nofollow"> (hidden from search engines). Do not change without Ollie's say-so.
 
-## Preview
+## Old preview (superseded by Cloudflare branch previews)
 - Private claude.ai artifact "Portfolio preview" (slug d44b9431-011d-495f-93d8-41a397894aae), built from a copy of public/ with links rewritten to relative paths by a small script (rewrite href/src/url() starting with "/" to relative; "x/" -> "x/index.html"). The real files are never modified for preview.
 
 ## Working rules agreed with Ollie
