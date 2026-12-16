@@ -17,7 +17,7 @@ Status: LIVE since 2026-12-14 at https://oliver-wreford.owreford.workers.dev (fr
 1. Understand the request; ask only if genuinely ambiguous. Never invent facts about his experience or achievements.
 2. Recoverable version: current `main` commit is the restore point (note its hash in the Publish log below). For big changes also save a dated zip of public/ to the Mac backups/ folder.
 3. Create a branch with a short lowercase-hyphen name (it becomes the preview URL), make the edits in public/, commit with a plain-English message, push the branch.
-4. Wait for the preview build (GitHub check-runs, or Cloudflare builds API), then open https://<branch>-oliver-wreford.owreford.workers.dev in the built-in browser.
+4. Wait for the preview build (GitHub check-runs, or Cloudflare builds API). The preview URL can lag ~1 min behind a successful build and the browser may show cached HTML: fetch with cache:'no-store' to confirm, then reload. Then open https://<branch>-oliver-wreford.owreford.workers.dev in the built-in browser.
 5. Check every page + images on desktop and with resize_window preset mobile (reset to desktop after). Check console errors for JS changes.
 6. Open the preview in the built-in browser side panel for Ollie (navigate/preview_start) and tell him to press Cmd+Shift+B if the panel is hidden: links he clicks in chat open in his default browser, which he doesn't want. Also give the link as text. Iterate on the same branch for revisions.
 7. Wait for an explicit "Publish". Never push to main before that.
@@ -42,6 +42,7 @@ Docs-only edits (CLAUDE.md, the guide, wrangler comments) may go straight to mai
 - Shared: site.css (dark theme, 12-col grid, mobile menu under 760px), fonts.css (self-hosted Oswald + Roboto woff2 in assets/), site.js (mobile menu toggle + Escape).
 - Links use root-absolute paths (/site.css, /slingshot/), so the site must be served from a domain root; double-clicking index.html will not style correctly.
 - "Animations" are 13 animated WebP files (slingshot-demo-*, nfl-rivals-03/08/12-16, slingshot-06). Largest is ~7 MB; all files well under Cloudflare's 25 MiB limit. Total ~45 MB, 76 files.
+- Navigation (Dec 2026): header with OW SVG logo + mailto:owreford@gmail.com "Get in touch" (hidden under 980px); sticky `.chapters` section bar on the 3 case studies linking to existing h2 ids; scroll-spy in site.js. Underline colour = `--accent`, set per page in an inline <style> to that page's main headline colour (Slingshot #ff5722, NFL #d4f800, KingFisher #ff6600, Home/Additional white). Ollie's rule: nav highlight matches the page's most-used headline colour.
 - Every page has <meta name="robots" content="noindex, nofollow"> (hidden from search engines). Do not change without Ollie's say-so.
 
 ## Old preview (superseded by Cloudflare branch previews)
