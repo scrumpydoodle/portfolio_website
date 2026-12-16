@@ -170,7 +170,7 @@ html:has(dialog[open]) { overflow: hidden; }
 .hero-canvas { position: absolute; z-index: -1; top: -60px; left: -60px; width: calc(100% + 120px); height: calc(100% + 120px); filter: blur(50px) grayscale(1); pointer-events: none; }
 .hero::after { content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 80px; background: linear-gradient(transparent, var(--page)); pointer-events: none; }
 /* The black spacer under the top section becomes part of it, so the colour fades out below the text */
-.hero { padding-top: 110px; padding-bottom: 96px; } /* top space matches bottom space (134px desktop, 86px phones) */
+.hero { padding-top: 96px; padding-bottom: 82px; } /* 120px of space above and below the content (86px phones) */
 .hero + .gap { display: none; }
 .hero::after { top: 0; height: auto; } /* black fade runs from the top of the section to the bottom */
 @media (max-width: 760px) { .hero { padding-top: 64px; padding-bottom: 72px; } }
