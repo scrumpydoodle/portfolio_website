@@ -156,8 +156,9 @@ html:has(dialog[open]) { overflow: hidden; }
 .site-contact-email { display: block; width: fit-content; max-width: 100%; margin: 20px 0 36px; font: 500 clamp(26px, 6.8vw, 120px)/1.1 Oswald, Arial, sans-serif; letter-spacing: -.04em; color: #fff; text-decoration: none; overflow-wrap: anywhere; transition: color .2s; }
 .site-contact p { margin: 6px 0; font: 300 16px/1.5 Roboto, Arial, sans-serif; color: #ccc; }
 .site-contact p a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
-.site-contact-top { display: inline-block; font: 500 17px/1.4 Roboto, Arial, sans-serif; color: #fff; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 7px; }
-.site-contact-email:hover, .site-contact p a:hover, .site-contact-top:hover { color: var(--accent); }
+.site-contact-top { display: inline-flex; align-items: center; padding: 8px 20px; border: 1px solid rgba(255, 255, 255, .38); border-radius: 40px; font: 500 17px/1.4 Roboto, Arial, sans-serif; color: #fff; text-decoration: none; white-space: nowrap; transition: background-color .25s, color .25s; } /* same pill as "View case study" */
+.site-contact-email:hover, .site-contact p a:hover { color: var(--accent); }
+.site-contact-top:hover, .site-contact-top:focus-visible { background: #fff; color: #000; }
 .site-contact a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 @media (max-width: 760px) {
   .site-contact { padding: 48px 20px; }
@@ -173,3 +174,6 @@ html:has(dialog[open]) { overflow: hidden; }
 .hero + .gap { display: none; }
 .hero::after { top: 0; height: auto; } /* black fade runs from the top of the section to the bottom */
 @media (max-width: 760px) { .hero { padding-top: 64px; padding-bottom: 72px; } }
+
+/* Outlined pill buttons ("Get in touch", "View case study", "Back to top"): 20% black fill until hovered (Dec 2026) */
+.contact:not(:hover):not(:focus-visible), .brief .more:not(:hover):not(:focus-visible), .site-contact-top:not(:hover):not(:focus-visible) { background: rgba(0, 0, 0, .2); }
