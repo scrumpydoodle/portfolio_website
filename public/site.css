@@ -206,7 +206,8 @@ html:has(dialog[open]) { overflow: hidden; }
 .intro-title.is-lit .outline { -webkit-text-stroke-color: transparent; }
 /* Page title (top heading on every page except the homepage): same size everywhere, 120px below the header on desktop */
 .page-head { padding-top: 120px; }
+.page-head .row, .page-head .block { padding-top: 0; }
 .prose h1.page-title, .prose h1.page-title > span { font-size: 80pt; line-height: 1.1; }
 @media (max-width: 767px) { .prose h1.page-title, .prose h1.page-title > span { font-size: 67pt; } }
-@media (max-width: 760px) { .page-head { padding-top: 36px; } }
+@media (max-width: 760px) { .page-head { padding-top: 58px; } }
 @media (max-width: 479px) { .prose h1.page-title, .prose h1.page-title > span { font-size: 51pt; } }
