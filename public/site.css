@@ -204,3 +204,9 @@ html:has(dialog[open]) { overflow: hidden; }
 @media (max-width: 760px) { .scorecard-open { font-size: 17px; padding: 8px 20px; } }
 /* ...and the outline (stroke) around those words disappears while the heading is hovered or touched */
 .intro-title.is-lit .outline { -webkit-text-stroke-color: transparent; }
+/* Page title (top heading on every page except the homepage): same size everywhere, 120px below the header on desktop */
+.page-head { padding-top: 120px; }
+.prose h1.page-title, .prose h1.page-title > span { font-size: 80pt; line-height: 1.1; }
+@media (max-width: 767px) { .prose h1.page-title, .prose h1.page-title > span { font-size: 67pt; } }
+@media (max-width: 760px) { .page-head { padding-top: 36px; } }
+@media (max-width: 479px) { .prose h1.page-title, .prose h1.page-title > span { font-size: 51pt; } }
