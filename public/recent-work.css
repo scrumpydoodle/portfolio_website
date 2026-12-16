@@ -67,3 +67,4 @@
 .recent-work-jump:hover, .recent-work-jump:focus-visible { background: #fff; color: #000; }
 @media (max-width: 760px) { .recent-work-jump-wrap { margin-bottom: 32px; } }
 .hero-jump { padding: 12px 0 14px; } /* homepage: Recent Work button sits under the intro paragraph */
+.study { min-height: var(--hero-height, auto); } /* homepage only: site.js sets --hero-height to the top section's height */

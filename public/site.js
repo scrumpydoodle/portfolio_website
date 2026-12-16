@@ -124,3 +124,11 @@ document.querySelectorAll('.recent-work-jump').forEach((button) => button.addEve
   event.preventDefault()
   target.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
 }))
+
+// Homepage: each Recent Work project is at least as tall as the top section (Dec 2026)
+const heroSection = document.querySelector('.hero')
+if (heroSection && 'ResizeObserver' in window) {
+  new ResizeObserver(() => {
+    document.documentElement.style.setProperty('--hero-height', heroSection.offsetHeight + 'px')
+  }).observe(heroSection)
+}
