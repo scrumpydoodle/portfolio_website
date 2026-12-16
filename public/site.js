@@ -116,3 +116,11 @@ document.querySelectorAll('.site-contact-top').forEach(link => link.addEventList
   const skip = document.querySelector('.skip')
   if (skip) skip.focus({ preventScroll: true })
 }))
+
+// "Recent Work" button: scroll so the first project sits in the middle of the screen (Dec 2026)
+document.querySelectorAll('.recent-work-jump').forEach((button) => button.addEventListener('click', (event) => {
+  const target = document.getElementById('recent-work-first')
+  if (!target) return
+  event.preventDefault()
+  target.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+}))
