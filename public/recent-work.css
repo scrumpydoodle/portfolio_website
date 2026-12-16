@@ -21,8 +21,7 @@
 .brief h3 a:hover { color: var(--study); }
 .portfolio { min-width: 0; }
 .proofs { display: block; aspect-ratio: 1.54 / 1; overflow: hidden; border-radius: 14px; background: #121318; }
-.proofs img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
-.proofs:hover img { transform: scale(1.03); }
+.proofs img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .archive { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 36px 0; font: 700 40pt/1.2 Oswald, Arial, sans-serif; text-transform: uppercase; text-decoration: none; }
 .archive:hover { color: #bbb; }
 .archive div { display: flex; flex: none; }
@@ -31,7 +30,7 @@
 .archive img:last-child { transform: rotate(7deg); }
 .archive:hover img { transform: rotate(0deg) translateY(-6px); }
 .recent-work a:focus-visible { outline: 2px solid var(--study, #fff); outline-offset: 4px; }
-@media (prefers-reduced-motion: reduce) { .proofs img { transition: none; } .proofs:hover img { transform: none; } }
+
 @media (max-width: 1279px) { .recent-work-title, .brief h3, .archive { font-size: 40pt; } }
 @media (min-width: 761px) and (max-width: 1050px) {
   .study { grid-template-columns: 42% 53%; gap: 5%; }
