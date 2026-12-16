@@ -40,8 +40,9 @@ if (chapters) {
   const update = () => {
     const y = scrollY
     const stuck = marker.getBoundingClientRect().top <= header.offsetHeight
-    if (!stuck) setHeader(false)
-    else if (Date.now() > holdUntil) {
+    if (Date.now() < holdUntil) setHeader(true)
+    else if (!stuck) setHeader(false)
+    else {
       if (y > lastY + 2) setHeader(true)
       else if (y < lastY - 2) setHeader(false)
     }
