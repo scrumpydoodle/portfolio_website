@@ -148,3 +148,18 @@ html:has(dialog[open]) { overflow: hidden; }
 @media (max-width: 760px) { .outline { -webkit-text-stroke-width: 1.2px; } }
 /* Homepage intro heading: tighter line spacing (was 1.38) */
 .intro-title, .intro-title span { line-height: 1.05 !important; }
+
+/* ---- Contact section (Dec 2026), modelled on Ollie's reference copy site ---- */
+.site-contact { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 7vw var(--edge); background: #000; }
+.site-contact-main { min-width: 0; }
+.site-contact-label { margin: 0; font: 500 14px/1.4 Roboto, Arial, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.site-contact-email { display: block; width: fit-content; max-width: 100%; margin: 20px 0 36px; font: 500 clamp(26px, 6.8vw, 120px)/1.1 Oswald, Arial, sans-serif; letter-spacing: -.04em; color: #fff; text-decoration: none; overflow-wrap: anywhere; transition: color .2s; }
+.site-contact p { margin: 6px 0; font: 300 16px/1.5 Roboto, Arial, sans-serif; color: #ccc; }
+.site-contact p a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+.site-contact-top { display: inline-block; font: 500 17px/1.4 Roboto, Arial, sans-serif; color: #fff; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 7px; }
+.site-contact-email:hover, .site-contact p a:hover, .site-contact-top:hover { color: var(--accent); }
+.site-contact a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+@media (max-width: 760px) {
+  .site-contact { padding: 48px 20px; }
+  .site-contact-email { font-size: 8.5vw; }
+}
