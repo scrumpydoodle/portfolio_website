@@ -125,3 +125,17 @@ document.querySelectorAll('.recent-work-jump').forEach((button) => button.addEve
   target.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
 }))
 
+
+// Homepage intro: move the white spotlight inside the outlined words with the mouse (Dec 2026)
+const introTitle = document.querySelector('.intro-title')
+if (introTitle) {
+  introTitle.addEventListener('pointermove', (event) => {
+    if (event.pointerType !== 'mouse') return
+    introTitle.style.setProperty('--spot-x', event.clientX + 'px')
+    introTitle.style.setProperty('--spot-y', event.clientY + 'px')
+  })
+  introTitle.addEventListener('pointerleave', () => {
+    introTitle.style.removeProperty('--spot-x')
+    introTitle.style.removeProperty('--spot-y')
+  })
+}

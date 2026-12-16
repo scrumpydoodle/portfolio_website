@@ -178,3 +178,7 @@ html:has(dialog[open]) { overflow: hidden; }
 
 /* Outlined pill buttons ("Get in touch", "View case study", "Back to top"): 20% black fill until hovered (Dec 2026) */
 .brief .more:not(:hover):not(:focus-visible), .site-contact-top:not(:hover):not(:focus-visible) { background: rgba(0, 0, 0, .2); }
+
+/* Homepage intro: a soft white circle (120px wide) lights up the outlined words under the cursor (Dec 2026).
+   The words act as a mask: the circle only shows inside the letters. site.js sets --spot-x / --spot-y. */
+.intro-title .outline { background-image: radial-gradient(circle 60px at var(--spot-x, -999px) var(--spot-y, -999px), #fff, rgba(255, 255, 255, 0)); background-attachment: fixed; -webkit-background-clip: text; background-clip: text; }
