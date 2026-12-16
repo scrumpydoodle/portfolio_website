@@ -21,8 +21,8 @@
     slingshot: [ // slate blues, navy and orange from the Slingshot project picture (home-02)
       { h: 217, s: 22, l: 40 }, { h: 215, s: 20, l: 28 }, { h: 221, s: 18, l: 34 }, { h: 18, s: 89, l: 42 }
     ],
-    'nfl-rivals': [ // the Mythical Games green #d4f800
-      { h: 69, s: 100, l: 30 }, { h: 74, s: 90, l: 26 }, { h: 64, s: 95, l: 28 }
+    'nfl-rivals': [ // the Mythical Games green #d4f800, from deep to bright for more tonal contrast
+      { h: 80, s: 85, l: 12 }, { h: 72, s: 95, l: 24 }, { h: 69, s: 100, l: 36 }, { h: 66, s: 100, l: 48 }
     ],
     kingfisher: [ // orange and blues from the B&Q/Castorama checkout image (kingfisher-11)
       { h: 24, s: 100, l: 34 }, { h: 189, s: 100, l: 32 }, { h: 206, s: 100, l: 32 }
