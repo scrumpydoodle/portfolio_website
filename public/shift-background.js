@@ -18,8 +18,8 @@
 
   // Colours for each Recent Work project: h = hue (0-360), s = saturation %, l = lightness %
   const PALETTES = {
-    slingshot: [ // oranges around the Slingshot headline colour #ff5722
-      { h: 10, s: 85, l: 32 }, { h: 18, s: 90, l: 34 }, { h: 28, s: 90, l: 34 }, { h: 36, s: 85, l: 30 }
+    slingshot: [ // slate blues, navy and orange from the Slingshot project picture (home-02)
+      { h: 217, s: 22, l: 40 }, { h: 215, s: 20, l: 28 }, { h: 221, s: 18, l: 34 }, { h: 18, s: 89, l: 42 }
     ],
     'nfl-rivals': [ // the Mythical Games green #d4f800
       { h: 69, s: 100, l: 30 }, { h: 74, s: 90, l: 26 }, { h: 64, s: 95, l: 28 }
