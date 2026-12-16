@@ -202,3 +202,5 @@ html:has(dialog[open]) { overflow: hidden; }
 .scorecard-open:hover, .scorecard-open:focus-visible, .embed .visit:hover, .embed .visit:focus-visible { background: #fff; color: #000; }
 .scorecard-icon { width: 8px; height: 8px; border-width: 1.6px 1.6px 0 0; margin-left: -2px; }
 @media (max-width: 760px) { .scorecard-open { font-size: 17px; padding: 8px 20px; } }
+/* ...and the outline (stroke) around those words disappears while the heading is hovered or touched */
+.intro-title.is-lit .outline { -webkit-text-stroke-color: transparent; }
