@@ -50,7 +50,7 @@
   if(v>=99){setTimeout(close,200);return}requestAnimationFrame(tick)}
   requestAnimationFrame(tick);
   setTimeout(function(){ready=1},2200);setTimeout(close,2800);
-  document.addEventListener('DOMContentLoaded',function(){var img=document.querySelector('.hero img'),w=[];
+  document.addEventListener('DOMContentLoaded',function(){var img=document.querySelector('main img'),w=[];
   if(document.fonts&&document.fonts.ready)w.push(document.fonts.ready);
   if(img&&img.decode)w.push(img.decode().catch(function(){}));
   Promise.all(w).then(function(){ready=1},function(){ready=1})})})();
