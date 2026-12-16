@@ -185,3 +185,8 @@ html:has(dialog[open]) { overflow: hidden; }
    Positioned against the heading itself, so it lines up on every line when the words wrap. site.js sets --spot-x/--spot-y and .is-lit. */
 .intro-title { background-image: radial-gradient(circle 60px at var(--spot-x, -999px) var(--spot-y, -999px), #fff, rgba(255, 255, 255, 0)); -webkit-background-clip: text; background-clip: text; }
 .intro-title.is-lit { background-image: radial-gradient(circle 60px at var(--spot-x, -999px) var(--spot-y, -999px), #fff, rgba(255, 255, 255, 0)), linear-gradient(rgba(255, 255, 255, .7), rgba(255, 255, 255, .7)); }
+
+/* Exactly 120px from the end of Recent Work to "For any enquiries email me at", on every page and screen size (Dec 2026) */
+.recent-work { padding-bottom: 0 !important; }
+.recent-work + .gap { display: none; }
+.site-contact { padding-top: 120px; }
