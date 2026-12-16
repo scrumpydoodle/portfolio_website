@@ -65,8 +65,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   .prose h2 { font-size: 20pt; }
 }
 
-/* ---- Navigation bars (added Dec 2026) ---- */
-:root { --accent: #ff5722; --edge: max(5.4vw, (100vw - 1560px) / 2); }
+/* ---- Navigation bars (added Dec 2026). Each page sets --accent to its main headline colour. ---- */
+:root { --accent: #fff; --edge: max(5.4vw, (100vw - 1560px) / 2); }
 .site-header { background: rgba(9, 10, 12, .91); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
 .site-header .bar { min-height: 80px; padding: 0 var(--edge); }
 .brand { display: flex; align-items: center; color: var(--ink); }
