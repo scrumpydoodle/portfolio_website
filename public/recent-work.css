@@ -58,3 +58,4 @@
 .study-bg { position: absolute; z-index: -1; inset: 0; clip-path: inset(0 -100vw); pointer-events: none; }
 .study-canvas { position: fixed; top: -60px; left: -60px; width: calc(100vw + 120px); height: calc(100vh + 120px); filter: blur(50px); }
 .study-bg::after { content: ""; position: absolute; top: 0; bottom: 0; left: -100vw; right: -100vw; background: rgba(0, 0, 0, .2); } /* 20% black over each project background */
+.study.nfl-rivals .proofs { background: none; } /* NFL picture is see-through: let the moving background show behind it */
