@@ -18,6 +18,7 @@ Status: LIVE since 2026-12-14 at https://oliver-wreford.owreford.workers.dev (fr
   - 2026-12-16 animated "Shift" background (Codrops Ambient Canvas Backgrounds, Sean Free) behind the homepage top section: public/shift-background.js + simplex-noise.js, .hero styles at end of site.css; the black gap under the hero is folded into it (commit 6e63b9a). Previous live version: a74c569.
   - 2026-12-16 Recent Work: one project-card picture per project (home-02/03/04, the old card images, object-fit cover; tabs and recent-work.js removed) and 'View case study' as an outlined pill like 'Get in touch' (commit fbf28fc). Previous live version: d052c80. (Mac copy may still hold an unused public/recent-work.js: harmless, nothing loads it.)
 - After a publish, Cloudflare can serve a mix of old and new files for ~1–2 minutes; re-check with cache-busting before reporting.
+  - 2026-12-16 Shift background greyscale (CSS grayscale filter), black fade over the whole hero (top to bottom), one 1280px content width across the site: .row is 1280px + gutters, --edge = max(5.4vw, (100% - 1280px) / 2) so header, section bar, Recent Work and Contact line up with the content (commit 2e3b0c6). Previous live version: 20a2675.
 - Pushing git tags is blocked by the session's git proxy (HTTP 403); use branches/commits as restore points instead.
 
 ## Change workflow (agreed with Ollie, follow every time)
@@ -48,6 +49,7 @@ Docs-only edits (CLAUDE.md, the guide, wrangler comments) may go straight to mai
 - Pages: / (home), /slingshot/, /nfl-rivals/, /kingfisher/, /additional-projects/. Each is folder/index.html.
 - Homepage top section (`section.band.hero`) has an animated canvas background (shift-background.js, needs simplex-noise.js); pauses off-screen, still frame for reduced motion.
 - Other chats may publish at the same time: always `git fetch` origin/main before publishing and rebase onto it if it moved (preview the combined result first).
+- Content width: 1280px max everywhere (--content). Rows add --gutter padding outside it; full-width sections use --edge padding. Both line up above ~1440px wide.
 - Shared: site.css (dark theme, 12-col grid, mobile menu under 760px), fonts.css (self-hosted Oswald + Roboto woff2 in assets/), site.js (mobile menu toggle + Escape).
 - Links use root-absolute paths (/site.css, /slingshot/), so the site must be served from a domain root; double-clicking index.html will not style correctly.
 - "Animations" are 13 animated WebP files (slingshot-demo-*, nfl-rivals-03/08/12-16, slingshot-06). Largest is ~7 MB; all files well under Cloudflare's 25 MiB limit. Total ~45 MB, 76 files.
