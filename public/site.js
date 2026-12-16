@@ -94,3 +94,17 @@ if (chapters) {
   addEventListener('resize', update)
   update()
 }
+
+// Slingshot: scorecard button opens the full scorecard in a scrollable modal
+const scorecard = document.getElementById('scorecard')
+if (scorecard) {
+  const opener = document.querySelector('.scorecard-open')
+  opener.addEventListener('click', () => {
+    if (typeof scorecard.showModal === 'function') scorecard.showModal()
+    else scorecard.setAttribute('open', '')
+    scorecard.querySelector('.scorecard-body').scrollTop = 0
+  })
+  const close = () => { if (scorecard.close) scorecard.close(); else scorecard.removeAttribute('open'); opener.focus() }
+  scorecard.querySelector('.scorecard-close').addEventListener('click', close)
+  scorecard.addEventListener('click', event => { if (event.target === scorecard) close() })
+}

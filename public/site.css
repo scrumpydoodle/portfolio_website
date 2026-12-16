@@ -113,3 +113,30 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 }
 @media (prefers-reduced-motion: reduce) { .site-header, .chapters { transition: none; } }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* ---- Slingshot scorecard button + modal (Dec 2026) ---- */
+.scorecard-heading { margin: 0; text-align: center; }
+.scorecard-open { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 12px 26px; border: 1px solid rgba(255, 255, 255, .45); border-radius: 40px; background: transparent; color: #fff; font: 700 18pt/1.2 Roboto, Arial, sans-serif; letter-spacing: .02em; text-transform: uppercase; cursor: pointer; transition: background-color .25s, color .25s; }
+.scorecard-open:hover, .scorecard-open:focus-visible { background: #fff; color: #000; }
+.scorecard-open:focus-visible, .scorecard-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.scorecard-icon { width: 14px; height: 14px; border: solid currentColor; border-width: 2px 2px 0 0; transform: rotate(45deg); margin-left: -4px; }
+.scorecard { width: min(920px, calc(100vw - 48px)); max-width: none; max-height: calc(100dvh - 48px); padding: 0; border: 1px solid rgba(255, 255, 255, .16); border-radius: 18px; background: #111214; color: #fff; overflow: hidden; }
+.scorecard[open] { display: flex; flex-direction: column; }
+.scorecard::backdrop { background: rgba(0, 0, 0, .72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.scorecard-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 14px 14px 28px; border-bottom: 1px solid rgba(255, 255, 255, .12); }
+.scorecard-head h2 { margin: 0; font: 700 21px/1.2 Roboto, Arial, sans-serif; color: #fff; }
+.scorecard-close { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .1); color: #fff; cursor: pointer; }
+.scorecard-close:hover { background: rgba(255, 255, 255, .22); }
+.scorecard-close span { position: relative; width: 18px; height: 18px; }
+.scorecard-close span::before, .scorecard-close span::after { content: ""; position: absolute; top: 8px; left: 0; width: 18px; height: 2px; background: currentColor; border-radius: 2px; transform: rotate(45deg); }
+.scorecard-close span::after { transform: rotate(-45deg); }
+.scorecard-body { overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 8px 28px 32px; }
+.scorecard-body .block { padding-inline: 0; }
+html:has(dialog[open]) { overflow: hidden; }
+@media (max-width: 760px) {
+  .scorecard-open { font-size: 14pt; padding: 12px 20px; }
+  .scorecard { width: 100vw; height: 100dvh; max-height: 100dvh; border: 0; border-radius: 0; }
+  .scorecard-head { padding: 8px 8px 8px 20px; padding-top: max(8px, env(safe-area-inset-top)); }
+  .scorecard-head h2 { font-size: 17px; }
+  .scorecard-body { padding: 4px 20px max(28px, env(safe-area-inset-bottom)); }
+}
