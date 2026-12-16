@@ -35,8 +35,8 @@
   .loader-count{font:700 clamp(64px,10vw,128px)/1 Oswald,Arial,sans-serif;font-variant-numeric:tabular-nums;min-width:2ch;text-align:center}
   .loader-line{width:120px;height:1px;background:rgba(255,255,255,.2);overflow:hidden}
   .loader-line span{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:left}
-  html.is-leaving .loader{display:grid;place-items:center;position:fixed;inset:0;z-index:100;background:#000;color:#fff;animation:loader-in .8s cubic-bezier(.7,0,.2,1) both}
-  html.is-leaving .loader-mark{animation:loader-mark-in .5s cubic-bezier(.4,0,.2,1) .7s both}
+  html.is-leaving .loader{display:grid;place-items:center;position:fixed;inset:0;z-index:100;background:#000;color:#fff;animation:loader-in .4s cubic-bezier(.7,0,.2,1) both}
+  html.is-leaving .loader-mark{animation:loader-mark-in .25s cubic-bezier(.4,0,.2,1) .35s both}
   @keyframes loader-in{from{transform:translateY(100%)}}
   @keyframes loader-mark-in{from{opacity:0;transform:translateY(-40px)}}
   @keyframes loader-fallback{to{opacity:0;visibility:hidden;pointer-events:none}}
