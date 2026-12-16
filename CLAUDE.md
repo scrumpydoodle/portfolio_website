@@ -16,6 +16,7 @@ Status: LIVE since 2026-12-14 at https://oliver-wreford.owreford.workers.dev (fr
   - 2026-12-16 Slingshot scorecard pop-up (dialog), 'Responsive Website Design' heading + 'Responsive Website' section label, homepage intro (caps, bold, outline middle, line-height 1.05, '15 years… and brands'), new Contact section on every page (commit 61a08ff). Previous live version: ffa9f64. Mac zip: backups/2026-12-16 Before scorecard intro and contact update.zip.
 - After a publish, Cloudflare can serve a mix of old and new files for ~1–2 minutes; re-check with cache-busting before reporting.
   - 2026-12-16 Recent Work section redesigned on every page from Ollie's reference copy site: text + byline + summary left, picture with 3 tabs right, alternating, per-project colour, Additional Projects link (commit a74c569). Styles/script in public/recent-work.css + recent-work.js. Previous live version: ab89733.
+  - 2026-12-16 animated "Shift" background (Codrops Ambient Canvas Backgrounds, Sean Free) behind the homepage top section: public/shift-background.js + simplex-noise.js, .hero styles at end of site.css; the black gap under the hero is folded into it (commit 6e63b9a). Previous live version: a74c569.
 - Pushing git tags is blocked by the session's git proxy (HTTP 403); use branches/commits as restore points instead.
 
 ## Change workflow (agreed with Ollie, follow every time)
@@ -44,6 +45,8 @@ Docs-only edits (CLAUDE.md, the guide, wrangler comments) may go straight to mai
 ## How the site is built
 - Plain static HTML/CSS/JS, no build step. Looks like an export from Google Sites (class names like duRjpb, FdCeP, inline font styles).
 - Pages: / (home), /slingshot/, /nfl-rivals/, /kingfisher/, /additional-projects/. Each is folder/index.html.
+- Homepage top section (`section.band.hero`) has an animated canvas background (shift-background.js, needs simplex-noise.js); pauses off-screen, still frame for reduced motion.
+- Other chats may publish at the same time: always `git fetch` origin/main before publishing and rebase onto it if it moved (preview the combined result first).
 - Shared: site.css (dark theme, 12-col grid, mobile menu under 760px), fonts.css (self-hosted Oswald + Roboto woff2 in assets/), site.js (mobile menu toggle + Escape).
 - Links use root-absolute paths (/site.css, /slingshot/), so the site must be served from a domain root; double-clicking index.html will not style correctly.
 - "Animations" are 13 animated WebP files (slingshot-demo-*, nfl-rivals-03/08/12-16, slingshot-06). Largest is ~7 MB; all files well under Cloudflare's 25 MiB limit. Total ~45 MB, 76 files.
