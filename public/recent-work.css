@@ -48,7 +48,7 @@
   .archive img { width: 15vw; }
 }
 @media (max-width: 479px) { .recent-work-title, .brief h3 { font-size: 29pt; } .archive { font-size: 22pt; } }
-.study:last-of-type { border-bottom: 0; } /* no divider after the last project (Additional Projects link removed Dec 2026) */
+.study { border-bottom: 0; } /* no divider lines between projects (Dec 2026) */
 
 /* ---- Moving "Shift" background behind each project (Dec 2026, drawn by /shift-background.js) ----
    The canvas is fixed to the window, so it stays still while the page scrolls; .study-bg only lets it show
@@ -57,4 +57,4 @@
 .study { position: relative; isolation: isolate; }
 .study-bg { position: absolute; z-index: -1; inset: 0; clip-path: inset(0 -100vw); pointer-events: none; }
 .study-canvas { position: fixed; top: -60px; left: -60px; width: calc(100vw + 120px); height: calc(100vh + 120px); filter: blur(50px); }
-.study-bg::after { content: ""; position: absolute; top: 0; bottom: 0; left: -100vw; right: -100vw; background: linear-gradient(var(--page), transparent 30%, transparent 70%, var(--page)); }
+.study-bg::after { content: ""; position: absolute; top: 0; bottom: 0; left: -100vw; right: -100vw; background: rgba(0, 0, 0, .2); } /* 20% black over each project background */
