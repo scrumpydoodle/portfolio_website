@@ -154,11 +154,11 @@ html:has(dialog[open]) { overflow: hidden; }
 .contact-band { background: #000; }
 .contact-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px 40px; flex-wrap: wrap; margin: 0 var(--edge); padding: 18px 0 40px; border-top: 1px solid #ffffff29; }
 .contact-row p { margin: 0; font: 400 17px/1.45 Roboto, Arial, sans-serif; letter-spacing: -.01em; color: #9a9a9a; }
-.contact-right { text-align: right; }
+.contact-right { text-align: right; margin-left: auto; }
 .contact-row a { color: #fff; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .35); text-underline-offset: .2em; transition: text-decoration-color .2s; }
 .contact-row a:hover, .contact-row a:focus-visible { text-decoration-color: #fff; }
 @media (max-width: 760px) {
   .contact-row { flex-direction: column; margin: 0 20px; }
   .contact-row p { font-size: 16px; }
-  .contact-right { text-align: left; }
+  .contact-right { text-align: left; margin-left: 0; }
 }
