@@ -20,6 +20,7 @@ Status: LIVE since 2026-12-14 at https://oliver-wreford.owreford.workers.dev (fr
 - After a publish, Cloudflare can serve a mix of old and new files for ~1–2 minutes; re-check with cache-busting before reporting.
   - 2026-12-16 Shift background greyscale (CSS grayscale filter), black fade over the whole hero (top to bottom), one 1280px content width across the site: .row is 1280px + gutters, --edge = max(5.4vw, (100% - 1280px) / 2) so header, section bar, Recent Work and Contact line up with the content (commit 2e3b0c6). Previous live version: 20a2675.
   - 2026-12-16 Recent Work pictures no longer zoom on hover (all pages); homepage hero padding-top 110px (64px phones) so space above content = below (134px / 86px) (commit 45142a8). Previous live version: a172ffa.
+  - 2026-12-16 Recent Work + Contact update (commit efac29f). Previous live version: ca54a55. Mac zip: backups/2026-12-16 Before Recent Work backgrounds and contact update.zip. Additional Projects link section removed; each project has its own Shift background (shift-background.js PALETTES: Slingshot slate blues + orange from home-02, NFL #d4f800 greens, Kingfisher orange/blues from kingfisher-11), canvas fixed to the window and clipped to the project (.study-bg clip-path), 20% black over it, no divider lines; pictures uncropped at natural proportions, square corners, no fill behind the see-through NFL picture; "Recent Work ↓" pill button replaces the title (homepage: under the intro paragraph in the hero; case studies: centred at top of section), site.js scrolls #recent-work-first to centre; homepage projects min-height = hero height (site.js sets --hero-height); Contact label "For any enquiries email me at", CV line removed, Back to top is a pill; pill buttons (.contact, .brief .more, .site-contact-top, .recent-work-jump) have 20% black fill until hovered.
 - Pushing git tags is blocked by the session's git proxy (HTTP 403); use branches/commits as restore points instead.
 
 ## Change workflow (agreed with Ollie, follow every time)
@@ -48,7 +49,7 @@ Docs-only edits (CLAUDE.md, the guide, wrangler comments) may go straight to mai
 ## How the site is built
 - Plain static HTML/CSS/JS, no build step. Looks like an export from Google Sites (class names like duRjpb, FdCeP, inline font styles).
 - Pages: / (home), /slingshot/, /nfl-rivals/, /kingfisher/, /additional-projects/. Each is folder/index.html.
-- Homepage top section (`section.band.hero`) has an animated canvas background (shift-background.js, needs simplex-noise.js); pauses off-screen, still frame for reduced motion.
+- Homepage top section (`section.band.hero`) has an animated canvas background (shift-background.js, needs simplex-noise.js; loaded on every page since Recent Work projects use it too); pauses off-screen, still frame for reduced motion.
 - Other chats may publish at the same time: always `git fetch` origin/main before publishing and rebase onto it if it moved (preview the combined result first).
 - Content width: 1280px max everywhere (--content). Rows add --gutter padding outside it; full-width sections use --edge padding. Both line up above ~1440px wide.
 - Shared: site.css (dark theme, 12-col grid, mobile menu under 760px), fonts.css (self-hosted Oswald + Roboto woff2 in assets/), site.js (mobile menu toggle + Escape).
