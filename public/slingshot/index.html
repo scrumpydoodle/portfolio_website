@@ -19,16 +19,48 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/TK3IWkUHHAIjg75cFRf3bXL8LICs1_Fv40pKlN4NNSeSASz7FmlWHYjMdZwl.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBHMdazQ.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/fonts.css">
   <link rel="stylesheet" href="/site.css">
   <link rel="stylesheet" href="/recent-work.css">
   <style>:root{--accent:#ff5722}</style>
   <style>@media only screen and (max-width: 479px){.vjmL7d{font-size: 38.0pt;}}@media only screen and (min-width: 480px) and (max-width: 767px){.vjmL7d{font-size: 48.0pt;}}@media only screen and (min-width: 768px) and (max-width: 1279px){.vjmL7d{font-size: 56.0pt;}}@media only screen and (min-width: 1280px){.vjmL7d{font-size: 56.0pt;}}@media only screen and (max-width: 479px){.zPgfFc{font-size: 31.0pt;}}@media only screen and (min-width: 480px) and (max-width: 767px){.zPgfFc{font-size: 38.0pt;}}@media only screen and (min-width: 768px) and (max-width: 1279px){.zPgfFc{font-size: 44.0pt;}}@media only screen and (min-width: 1280px){.zPgfFc{font-size: 44.0pt;}}@media only screen and (max-width: 479px){.jgG6ef{font-size: 17.0pt;}}@media only screen and (min-width: 480px) and (max-width: 767px){.jgG6ef{font-size: 17.0pt;}}@media only screen and (min-width: 768px) and (max-width: 1279px){.jgG6ef{font-size: 18.0pt;}}@media only screen and (min-width: 1280px){.jgG6ef{font-size: 18.0pt;}}@media only screen and (max-width: 479px){.FdCeP{font-size: 33.0pt;}}@media only screen and (min-width: 480px) and (max-width: 767px){.FdCeP{font-size: 41.0pt;}}@media only screen and (min-width: 768px) and (max-width: 1279px){.FdCeP{font-size: 48.0pt;}}@media only screen and (min-width: 1280px){.FdCeP{font-size: 48.0pt;}}@media only screen and (max-width: 479px){.Zg4QZ{font-size: 16.0pt;}}@media only screen and (min-width: 480px) and (max-width: 767px){.Zg4QZ{font-size: 16.0pt;}}@media only screen and (min-width: 768px) and (max-width: 1279px){.Zg4QZ{font-size: 16.5pt;}}@media only screen and (min-width: 1280px){.Zg4QZ{font-size: 16.5pt;}}@media only screen and (max-width: 479px){.ii5VDd{font-size: 29.0pt;}}@media only screen and (min-width: 480px) and (max-width: 767px){.ii5VDd{font-size: 35.0pt;}}@media only screen and (min-width: 768px) and (max-width: 1279px){.ii5VDd{font-size: 40.0pt;}}@media only screen and (min-width: 1280px){.ii5VDd{font-size: 40.0pt;}}</style>
+  <style id="loader-css">
+  .loader{display:none}
+  html.is-loading .loader{display:grid;place-items:center;position:fixed;inset:0;z-index:100;background:#000;color:#fff;animation:loader-fallback 0s 3s forwards}
+  html.is-loading.loader-done .loader{transform:translateY(100%);visibility:hidden;pointer-events:none;transition:transform .8s cubic-bezier(.7,0,.2,1) .35s,visibility 0s 1.15s}
+  html.is-loading.loader-done .loader-mark{opacity:0;transform:translateY(-40px);transition:opacity .4s ease,transform .5s cubic-bezier(.4,0,.2,1)}
+  .loader-mark{display:grid;justify-items:center;gap:22px}
+  .loader-count{font:700 clamp(64px,10vw,128px)/1 Oswald,Arial,sans-serif;font-variant-numeric:tabular-nums;min-width:2ch;text-align:center}
+  .loader-line{width:120px;height:1px;background:rgba(255,255,255,.2);overflow:hidden}
+  .loader-line span{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:left}
+  @keyframes loader-fallback{to{opacity:0;visibility:hidden;pointer-events:none}}
+  </style>
+  <script>
+  (function(){var d=document.documentElement,s;try{s=sessionStorage}catch(e){}
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||(s&&s.getItem('ow-loader-seen')))return;
+  d.classList.add('is-loading');try{s&&s.setItem('ow-loader-seen','1')}catch(e){}
+  var t0=Date.now(),ready=0,n=0,shown=-1,closed=0,num,bar;
+  function close(){if(closed)return;closed=1;d.classList.add('loader-done')}
+  function tick(){var e=Date.now()-t0;num=num||document.querySelector('.loader-count');bar=bar||document.querySelector('.loader-line span');
+  var target=ready&&e>=900?99:Math.min(90,90*(1-Math.exp(-e/600)));
+  n+=(target-n)*(ready?.07:.1);if(target===99&&n>98.4)n=99;
+  var v=Math.floor(n);if(v!==shown&&num){shown=v;num.textContent=v;if(bar)bar.style.transform='scaleX('+(n/99)+')'}
+  if(v>=99){setTimeout(close,200);return}requestAnimationFrame(tick)}
+  requestAnimationFrame(tick);
+  setTimeout(function(){ready=1},2200);setTimeout(close,2800);
+  document.addEventListener('DOMContentLoaded',function(){var img=document.querySelector('main img'),w=[];
+  if(document.fonts&&document.fonts.ready)w.push(document.fonts.ready);
+  if(img&&img.decode)w.push(img.decode().catch(function(){}));
+  Promise.all(w).then(function(){ready=1},function(){ready=1})})})();
+  </script>
   <script src="/site.js" defer></script>
   <script src="/simplex-noise.js" defer></script>
   <script src="/shift-background.js" defer></script>
 </head>
 <body>
+<div class="loader" aria-hidden="true"><div class="loader-mark"><div class="loader-count">0</div><div class="loader-line"><span></span></div></div></div>
 <a class="skip" href="#content">Skip to main content</a>
 <header class="site-header">
   <div class="bar">
