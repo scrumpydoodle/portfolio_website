@@ -69,3 +69,9 @@
 .hero-jump { padding: 12px 0 14px; } /* homepage: Recent Work button sits under the intro paragraph */
 .recent-work.on-home .study { padding-block: 120px; } /* homepage: 120px above and below each project */
 @media (max-width: 760px) { .recent-work.on-home .study { padding-block: 42px; } }
+
+/* Hover focus (Dec 2026): while the mouse is over one project, the other projects' backgrounds turn solid black; they come back when it leaves. Mouse/trackpad only. */
+.study-bg::after { transition: background-color .4s ease; }
+@media (hover: hover) and (pointer: fine) {
+  .recent-work:has(.study:hover) .study:not(:hover) .study-bg::after { background-color: #000; }
+}
