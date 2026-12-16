@@ -163,3 +163,13 @@ html:has(dialog[open]) { overflow: hidden; }
   .site-contact { padding: 48px 20px; }
   .site-contact-email { font-size: 8.5vw; }
 }
+
+/* ---- Homepage top section: animated "Shift" background (Dec 2026, see shift-background.js) ---- */
+.hero { position: relative; overflow: hidden; isolation: isolate; }
+.hero-canvas { position: absolute; z-index: -1; top: -60px; left: -60px; width: calc(100% + 120px); height: calc(100% + 120px); filter: blur(50px); pointer-events: none; }
+.hero::after { content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 80px; background: linear-gradient(transparent, var(--page)); pointer-events: none; }
+/* The black spacer under the top section becomes part of it, so the colour fades out below the text */
+.hero { padding-bottom: 96px; }
+.hero + .gap { display: none; }
+.hero::after { height: 96px; }
+@media (max-width: 760px) { .hero { padding-bottom: 72px; } .hero::after { height: 72px; } }
