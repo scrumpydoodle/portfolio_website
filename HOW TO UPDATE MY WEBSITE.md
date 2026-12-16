@@ -44,7 +44,7 @@ Tips:
 For every change, Claude:
 
 1. Makes it on a **draft copy**, so the live site is untouched.
-2. Gives me a **preview link** that looks like `https://<draft-name>-oliver-wreford.owreford.workers.dev`.
+2. Opens a **preview** in the browser in Claude's side panel (press **Cmd + Shift + B** in the Claude desktop app if it's hidden), and also gives me the link, which looks like `https://<draft-name>-oliver-wreford.owreford.workers.dev`. Clicking a link in the chat opens my normal browser instead.
 3. Checks the preview on desktop and mobile.
 
 I open the link, click around, and reply with either:

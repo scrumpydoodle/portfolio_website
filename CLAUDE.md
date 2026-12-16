@@ -19,7 +19,7 @@ Status: LIVE since 2026-12-14 at https://oliver-wreford.owreford.workers.dev (fr
 3. Create a branch with a short lowercase-hyphen name (it becomes the preview URL), make the edits in public/, commit with a plain-English message, push the branch.
 4. Wait for the preview build (GitHub check-runs, or Cloudflare builds API), then open https://<branch>-oliver-wreford.owreford.workers.dev in the built-in browser.
 5. Check every page + images on desktop and with resize_window preset mobile (reset to desktop after). Check console errors for JS changes.
-6. Send Ollie the preview link; iterate on the same branch for revisions.
+6. Open the preview in the built-in browser side panel for Ollie (navigate/preview_start) and tell him to press Cmd+Shift+B if the panel is hidden: links he clicks in chat open in his default browser, which he doesn't want. Also give the link as text. Iterate on the same branch for revisions.
 7. Wait for an explicit "Publish". Never push to main before that.
 8. Publish: `git checkout main && git merge --ff-only <branch> && git push origin main` (use -c push.negotiate=true).
 9. Verify live: build finished (Cloudflare builds API) and every page/image returns 200 with the change present.
