@@ -48,3 +48,4 @@
   .archive img { width: 15vw; }
 }
 @media (max-width: 479px) { .recent-work-title, .brief h3 { font-size: 29pt; } .archive { font-size: 22pt; } }
+.study:last-of-type { border-bottom: 0; } /* no divider after the last project (Additional Projects link removed Dec 2026) */
