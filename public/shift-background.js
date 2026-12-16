@@ -21,8 +21,8 @@
     slingshot: [ // slate blues, navy and orange from the Slingshot project picture (home-02)
       { h: 217, s: 22, l: 40 }, { h: 215, s: 20, l: 28 }, { h: 221, s: 18, l: 34 }, { h: 18, s: 89, l: 42 }
     ],
-    'nfl-rivals': [ // the Mythical Games green #d4f800, from deep olive to bright lime for more tonal contrast
-      { h: 70, s: 100, l: 48 }, { h: 66, s: 100, l: 36 }, { h: 74, s: 85, l: 24 }, { h: 80, s: 70, l: 13 }
+    'nfl-rivals': [ // the Mythical Games green #d4f800, deep olive to bright lime; w = share: light 2 : dark 4 (half as much light as dark)
+      { h: 70, s: 100, l: 48, w: 1 }, { h: 66, s: 100, l: 36, w: 1 }, { h: 74, s: 85, l: 24, w: 2 }, { h: 80, s: 70, l: 13, w: 2 }
     ],
     kingfisher: [ // orange and blues from the B&Q/Castorama checkout image (kingfisher-11)
       { h: 24, s: 100, l: 34 }, { h: 189, s: 100, l: 32 }, { h: 206, s: 100, l: 32 }
@@ -86,7 +86,12 @@
       let hue = baseHue + n * rangeHue
       if (palette) {
         // pick a palette colour from the noise so neighbouring circles share colours, plus a small hue wobble
-        const c = palette[min(palette.length - 1, max(0, floor(((n + 1) / 2) * palette.length)))]
+        let c = palette[min(palette.length - 1, max(0, floor(((n + 1) / 2) * palette.length)))]
+        if (palette[0].w) {
+          // weighted palette: pick each colour in proportion to its w, so the light/dark balance is exact
+          let pick = random() * palette.reduce((sum, p) => sum + p.w, 0)
+          c = palette.find((p) => (pick -= p.w) < 0) || palette[palette.length - 1]
+        }
         colours[i / propCount] = `${c.h + (random() * 10 - 5)},${c.s}%,${c.l}%`
         hue = 0
       }
