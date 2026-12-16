@@ -21,8 +21,9 @@
     slingshot: [ // slate blues, navy and orange from the Slingshot project picture (home-02)
       { h: 217, s: 22, l: 40 }, { h: 215, s: 20, l: 28 }, { h: 221, s: 18, l: 34 }, { h: 18, s: 89, l: 42 }
     ],
-    'nfl-rivals': [ // the Mythical Games green #d4f800, deep olive to bright lime; w = share: light 2 : dark 4 (half as much light as dark)
-      { h: 70, s: 100, l: 48, w: 1 }, { h: 66, s: 100, l: 36, w: 1 }, { h: 74, s: 85, l: 24, w: 2 }, { h: 80, s: 70, l: 13, w: 2 }
+    'nfl-rivals': [ // the Mythical Games green #d4f800, deep olive to bright lime, listed dark to light so patches blend;
+      // w = share of the background: dark 4 : light 2, i.e. half as much light as dark
+      { h: 80, s: 70, l: 13, w: 2 }, { h: 74, s: 85, l: 24, w: 2 }, { h: 66, s: 100, l: 36, w: 1 }, { h: 70, s: 100, l: 48, w: 1 }
     ],
     kingfisher: [ // orange and blues from the B&Q/Castorama checkout image (kingfisher-11)
       { h: 24, s: 100, l: 34 }, { h: 189, s: 100, l: 32 }, { h: 206, s: 100, l: 32 }
@@ -65,6 +66,16 @@
     const props = new Float32Array(propsLength)
     // Palette circles keep a fixed colour (index stored in the hue slot); the hero cycles hues
     const colours = palette ? new Array(circleCount) : null
+    // For palettes with weights (w), work out noise cut-offs from a sample so the colour shares match the weights
+    let cutoffs = null
+    if (palette && palette[0].w) {
+      const sample = []
+      for (let k = 0; k < 4000; k++) sample.push(simplex.noise3D(rand(3000) * xOff, rand(3000) * yOff, rand(3000) * zOff))
+      sample.sort((p, q) => p - q)
+      const total = palette.reduce((sum, p) => sum + p.w, 0)
+      let acc = 0
+      cutoffs = palette.slice(0, -1).map((p) => { acc += p.w; return sample[floor((acc / total) * (sample.length - 1))] })
+    }
     let baseHue = 220
     let width = 0
     let height = 0
@@ -87,10 +98,11 @@
       if (palette) {
         // pick a palette colour from the noise so neighbouring circles share colours, plus a small hue wobble
         let c = palette[min(palette.length - 1, max(0, floor(((n + 1) / 2) * palette.length)))]
-        if (palette[0].w) {
-          // weighted palette: pick each colour in proportion to its w, so the light/dark balance is exact
-          let pick = random() * palette.reduce((sum, p) => sum + p.w, 0)
-          c = palette.find((p) => (pick -= p.w) < 0) || palette[palette.length - 1]
+        if (cutoffs) {
+          // weighted palette: noise cut-offs chosen so each colour covers its w share, still in neighbouring patches
+          let k = 0
+          while (k < cutoffs.length && n > cutoffs[k]) k++
+          c = palette[k]
         }
         colours[i / propCount] = `${c.h + (random() * 10 - 5)},${c.s}%,${c.l}%`
         hue = 0
