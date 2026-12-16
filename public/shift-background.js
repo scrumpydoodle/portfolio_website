@@ -55,7 +55,8 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
   const simplex = new SimplexNoise()
 
-  function createShift(host, canvasClass, palette) {
+  function createShift(host, canvasClass, palette, rate = 1) {
+    // rate: animation speed (1 = the original demo; Recent Work projects use 0.5 = half speed)
     const canvas = document.createElement('canvas')
     canvas.className = canvasClass
     canvas.setAttribute('aria-hidden', 'true')
@@ -94,7 +95,7 @@
 
     function step() {
       ctx.clearRect(0, 0, width, height)
-      baseHue++
+      baseHue += rate
       for (let i = 0; i < propsLength; i += propCount) {
         const x = props[i], y = props[i + 1], life = props[i + 4], ttl = props[i + 5], radius = props[i + 6]
         const alpha = fadeInOut(life, ttl)
@@ -104,11 +105,11 @@
         ctx.beginPath()
         ctx.arc(x, y, radius, 0, TAU)
         ctx.fill()
-        props[i] = x + props[i + 2]
-        props[i + 1] = y + props[i + 3]
-        props[i + 4] = life + 1
+        props[i] = x + props[i + 2] * rate
+        props[i + 1] = y + props[i + 3] * rate
+        props[i + 4] = life + rate
         const out = x < -radius || x > width + radius || y < -radius || y > height + radius
-        if (out || life + 1 > ttl) initCircle(i)
+        if (out || life + rate > ttl) initCircle(i)
       }
     }
 
@@ -165,6 +166,6 @@
     bg.className = 'study-bg'
     bg.setAttribute('aria-hidden', 'true')
     study.prepend(bg)
-    createShift(bg, 'study-canvas', PALETTES[key])
+    createShift(bg, 'study-canvas', PALETTES[key], 0.5) // half speed (Dec 2026)
   })
 })()
