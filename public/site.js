@@ -126,16 +126,37 @@ document.querySelectorAll('.recent-work-jump').forEach((button) => button.addEve
 }))
 
 
-// Homepage intro: move the white spotlight inside the outlined words with the mouse (Dec 2026)
+// Homepage intro: white spotlight + 70% fill on the outlined words (Dec 2026)
+// Mouse: follows the cursor while over the heading. Touch/pen: shows where the finger is, stays briefly after lifting.
 const introTitle = document.querySelector('.intro-title')
 if (introTitle) {
-  introTitle.addEventListener('pointermove', (event) => {
-    if (event.pointerType !== 'mouse') return
-    introTitle.style.setProperty('--spot-x', event.clientX + 'px')
-    introTitle.style.setProperty('--spot-y', event.clientY + 'px')
-  })
-  introTitle.addEventListener('pointerleave', () => {
+  let hideTimer
+  const place = (event) => {
+    const box = introTitle.getBoundingClientRect()
+    introTitle.style.setProperty('--spot-x', (event.clientX - box.left) + 'px')
+    introTitle.style.setProperty('--spot-y', (event.clientY - box.top) + 'px')
+  }
+  const show = (event) => {
+    clearTimeout(hideTimer)
+    place(event)
+    introTitle.classList.add('is-lit')
+  }
+  const hide = () => {
+    introTitle.classList.remove('is-lit')
     introTitle.style.removeProperty('--spot-x')
     introTitle.style.removeProperty('--spot-y')
+  }
+  introTitle.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') show(event) })
+  introTitle.addEventListener('pointerdown', (event) => { if (event.pointerType !== 'mouse') show(event) })
+  introTitle.addEventListener('pointermove', (event) => {
+    if (event.pointerType === 'mouse' || introTitle.classList.contains('is-lit')) show(event)
   })
+  introTitle.addEventListener('pointerleave', (event) => { if (event.pointerType === 'mouse') hide() })
+  const touchEnd = (event) => {
+    if (event.pointerType === 'mouse') return
+    clearTimeout(hideTimer)
+    hideTimer = setTimeout(hide, 800)
+  }
+  introTitle.addEventListener('pointerup', touchEnd)
+  introTitle.addEventListener('pointercancel', touchEnd)
 }

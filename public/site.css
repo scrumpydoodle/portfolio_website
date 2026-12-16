@@ -179,15 +179,9 @@ html:has(dialog[open]) { overflow: hidden; }
 /* Outlined pill buttons ("Get in touch", "View case study", "Back to top"): 20% black fill until hovered (Dec 2026) */
 .brief .more:not(:hover):not(:focus-visible), .site-contact-top:not(:hover):not(:focus-visible) { background: rgba(0, 0, 0, .2); }
 
-/* Homepage intro: a soft white circle (120px wide) lights up the outlined words under the cursor (Dec 2026).
-   The words act as a mask: the circle only shows inside the letters. site.js sets --spot-x / --spot-y. */
-.intro-title .outline { background-image: radial-gradient(circle 60px at var(--spot-x, -999px) var(--spot-y, -999px), #fff, rgba(255, 255, 255, 0)); background-attachment: fixed; -webkit-background-clip: text; background-clip: text; }
-
-/* Exactly 120px from the end of Recent Work to "For any enquiries email me at", on every page and screen size (Dec 2026) */
-.recent-work { padding-bottom: 0 !important; }
-.recent-work + .gap { display: none; }
-.site-contact { padding-top: 120px; }
-/* ...and while the mouse is over the heading, the outlined words also fill with 70% white (the spotlight stays brighter on top) */
-@media (hover: hover) {
-  .intro-title:hover .outline { background-image: radial-gradient(circle 60px at var(--spot-x, -999px) var(--spot-y, -999px), #fff, rgba(255, 255, 255, 0)), linear-gradient(rgba(255, 255, 255, .7), rgba(255, 255, 255, .7)); }
-}
+/* Homepage intro: a soft white circle (120px wide) lights up the outlined words under the cursor or finger, and the
+   outlined words fill with 70% white while the heading is hovered or touched (Dec 2026).
+   The whole heading is the mask (background-clip: text): the solid words paint over it, so only the outlined words show it.
+   Positioned against the heading itself, so it lines up on every line when the words wrap. site.js sets --spot-x/--spot-y and .is-lit. */
+.intro-title { background-image: radial-gradient(circle 60px at var(--spot-x, -999px) var(--spot-y, -999px), #fff, rgba(255, 255, 255, 0)); -webkit-background-clip: text; background-clip: text; }
+.intro-title.is-lit { background-image: radial-gradient(circle 60px at var(--spot-x, -999px) var(--spot-y, -999px), #fff, rgba(255, 255, 255, 0)), linear-gradient(rgba(255, 255, 255, .7), rgba(255, 255, 255, .7)); }
