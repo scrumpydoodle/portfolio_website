@@ -160,3 +160,31 @@ if (introTitle) {
   introTitle.addEventListener('pointerup', touchEnd)
   introTitle.addEventListener('pointercancel', touchEnd)
 }
+
+// Recent Work focus on tablets and phones (Dec 2026): no mouse hover there, so when one project
+// fills more than half the screen, the other projects' backgrounds turn solid black (CSS: .study.is-focus).
+const recentWork = document.querySelector('.recent-work')
+if (recentWork) {
+  const studies = [...recentWork.querySelectorAll('.study')]
+  const touchSizes = window.matchMedia('(max-width: 1024px), (hover: none)')
+  let queued = false
+  const update = () => {
+    queued = false
+    let focus = null
+    if (touchSizes.matches) {
+      const screen = window.innerHeight
+      for (const study of studies) {
+        const box = study.getBoundingClientRect()
+        const shown = Math.min(box.bottom, screen) - Math.max(box.top, 0)
+        if (shown > screen / 2) { focus = study; break }
+      }
+    }
+    studies.forEach((study) => study.classList.toggle('is-focus', study === focus))
+    recentWork.classList.toggle('has-focus', !!focus)
+  }
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update) } }
+  window.addEventListener('scroll', queue, { passive: true })
+  window.addEventListener('resize', queue)
+  touchSizes.addEventListener('change', queue)
+  update()
+}
