@@ -22,9 +22,9 @@
       { h: 217, s: 22, l: 40 }, { h: 215, s: 20, l: 28 }, { h: 221, s: 18, l: 34 }, { h: 18, s: 89, l: 42 }
     ],
     'nfl-rivals': [ // the Mythical Games green #d4f800, deep olive to bright lime, listed dark to light so patches blend;
-      // w = share of circles. Bright greens show through more when blobs overlap, so 8 dark : 2 light gives about
+      // w = share of circles. Bright greens show through more when blobs overlap, so 6 dark : 2 light gives about
       // half as much light area as dark on screen (measured Dec 2026)
-      { h: 80, s: 70, l: 13, w: 4 }, { h: 74, s: 85, l: 24, w: 4 }, { h: 66, s: 100, l: 36, w: 1 }, { h: 70, s: 100, l: 48, w: 1 }
+      { h: 80, s: 70, l: 13, w: 3 }, { h: 74, s: 85, l: 24, w: 3 }, { h: 66, s: 100, l: 36, w: 1 }, { h: 70, s: 100, l: 48, w: 1 }
     ],
     kingfisher: [ // orange and blues from the B&Q/Castorama checkout image (kingfisher-11)
       { h: 24, s: 100, l: 34 }, { h: 189, s: 100, l: 32 }, { h: 206, s: 100, l: 32 }
