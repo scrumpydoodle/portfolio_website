@@ -171,5 +171,5 @@ html:has(dialog[open]) { overflow: hidden; }
 /* The black spacer under the top section becomes part of it, so the colour fades out below the text */
 .hero { padding-bottom: 96px; }
 .hero + .gap { display: none; }
-.hero::after { height: 96px; }
-@media (max-width: 760px) { .hero { padding-bottom: 72px; } .hero::after { height: 72px; } }
+.hero::after { top: 0; height: auto; } /* black fade runs from the top of the section to the bottom */
+@media (max-width: 760px) { .hero { padding-bottom: 72px; } }
