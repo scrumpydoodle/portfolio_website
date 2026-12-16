@@ -182,3 +182,8 @@ html:has(dialog[open]) { overflow: hidden; }
 /* Homepage intro: a soft white circle (120px wide) lights up the outlined words under the cursor (Dec 2026).
    The words act as a mask: the circle only shows inside the letters. site.js sets --spot-x / --spot-y. */
 .intro-title .outline { background-image: radial-gradient(circle 60px at var(--spot-x, -999px) var(--spot-y, -999px), #fff, rgba(255, 255, 255, 0)); background-attachment: fixed; -webkit-background-clip: text; background-clip: text; }
+
+/* Exactly 120px from the end of Recent Work to "For any enquiries email me at", on every page and screen size (Dec 2026) */
+.recent-work { padding-bottom: 0 !important; }
+.recent-work + .gap { display: none; }
+.site-contact { padding-top: 120px; }
