@@ -1,16 +1,35 @@
-// "Shift" ambient background for the homepage top section (Dec 2026)
+// "Shift" ambient backgrounds (Dec 2026)
 // Based on "Shift" from Ambient Canvas Backgrounds by Sean Free for Codrops
 // https://github.com/codrops/AmbientCanvasBackgrounds (free to use in personal projects)
 // Needs /simplex-noise.js (Simplex Noise by Jonas Wagner, MIT) loaded first.
-// Changes from the original: drawn only inside the top section (not the whole window),
-// pauses when scrolled out of view, and stays still for people who turn off motion.
+//
+// Where it is used:
+// - Homepage top section (.hero): the original effect (colours slowly cycle; shown greyscale by site.css).
+//   The canvas sits inside the section and scrolls with it.
+// - Each Recent Work project (.study): a canvas fixed to the window, shown only through its project's
+//   area (see recent-work.css), so the background stays still while the page scrolls.
+//   Colours come from PALETTES below, keyed by the project's class.
+//
+// Each background pauses when scrolled out of view, and stays still for people who turn off motion.
 (function () {
   'use strict'
 
-  const hero = document.querySelector('.hero')
-  if (!hero || typeof SimplexNoise === 'undefined') return
+  if (typeof SimplexNoise === 'undefined') return
 
-  const { PI, cos, sin, abs, random } = Math
+  // Colours for each Recent Work project: h = hue (0-360), s = saturation %, l = lightness %
+  const PALETTES = {
+    slingshot: [ // oranges around the Slingshot headline colour #ff5722
+      { h: 10, s: 85, l: 32 }, { h: 18, s: 90, l: 34 }, { h: 28, s: 90, l: 34 }, { h: 36, s: 85, l: 30 }
+    ],
+    'nfl-rivals': [ // the Mythical Games green #d4f800
+      { h: 69, s: 100, l: 30 }, { h: 74, s: 90, l: 26 }, { h: 64, s: 95, l: 28 }
+    ],
+    kingfisher: [ // orange and blues from the B&Q/Castorama checkout image (kingfisher-11)
+      { h: 24, s: 100, l: 34 }, { h: 189, s: 100, l: 32 }, { h: 206, s: 100, l: 32 }
+    ]
+  }
+
+  const { PI, cos, sin, abs, random, floor, min, max } = Math
   const TAU = 2 * PI
   const rand = (n) => n * random()
   const fadeInOut = (t, m) => {
@@ -33,86 +52,119 @@
   const yOff = 0.0015
   const zOff = 0.0015
 
-  const canvas = document.createElement('canvas')
-  canvas.className = 'hero-canvas'
-  canvas.setAttribute('aria-hidden', 'true')
-  hero.prepend(canvas)
-  const ctx = canvas.getContext('2d')
-
-  const simplex = new SimplexNoise()
-  const props = new Float32Array(propsLength)
-  let baseHue = 220
-  let width = 0
-  let height = 0
-  let running = false
-  let inView = true
-
-  function resize() {
-    width = canvas.width = canvas.offsetWidth
-    height = canvas.height = canvas.offsetHeight
-  }
-
-  function initCircle(i) {
-    const x = rand(width)
-    const y = rand(height)
-    const n = simplex.noise3D(x * xOff, y * yOff, baseHue * zOff)
-    const t = rand(TAU)
-    const speed = baseSpeed + rand(rangeSpeed)
-    props.set([x, y, speed * cos(t), speed * sin(t), 0, baseTTL + rand(rangeTTL), baseRadius + rand(rangeRadius), baseHue + n * rangeHue], i)
-  }
-
-  function step() {
-    ctx.clearRect(0, 0, width, height)
-    baseHue++
-    for (let i = 0; i < propsLength; i += propCount) {
-      const x = props[i], y = props[i + 1], life = props[i + 4], ttl = props[i + 5], radius = props[i + 6], hue = props[i + 7]
-      ctx.fillStyle = `hsla(${hue},60%,30%,${fadeInOut(life, ttl)})`
-      ctx.beginPath()
-      ctx.arc(x, y, radius, 0, TAU)
-      ctx.fill()
-      props[i] = x + props[i + 2]
-      props[i + 1] = y + props[i + 3]
-      props[i + 4] = life + 1
-      const out = x < -radius || x > width + radius || y < -radius || y > height + radius
-      if (out || life + 1 > ttl) initCircle(i)
-    }
-  }
-
-  function loop() {
-    if (!inView) { running = false; return }
-    step()
-    requestAnimationFrame(loop)
-  }
-
-  function start() {
-    if (running) return
-    running = true
-    requestAnimationFrame(loop)
-  }
-
-  resize()
-  for (let i = 0; i < propsLength; i += propCount) initCircle(i)
-  // Start partway through so the first frame already has colour
-  for (let f = 0; f < 120; f++) step()
-
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
-  const canAnimate = () => !reduceMotion.matches
+  const simplex = new SimplexNoise()
 
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver((entries) => {
-      inView = entries[0].isIntersecting
-      if (inView && canAnimate()) start()
-    }).observe(hero)
-  } else if (canAnimate()) {
-    start()
+  function createShift(host, canvasClass, palette) {
+    const canvas = document.createElement('canvas')
+    canvas.className = canvasClass
+    canvas.setAttribute('aria-hidden', 'true')
+    host.prepend(canvas)
+    const ctx = canvas.getContext('2d')
+    const props = new Float32Array(propsLength)
+    // Palette circles keep a fixed colour (index stored in the hue slot); the hero cycles hues
+    const colours = palette ? new Array(circleCount) : null
+    let baseHue = 220
+    let width = 0
+    let height = 0
+    let running = false
+    let inView = false
+    let warmed = false
+
+    function resize() {
+      width = canvas.width = canvas.offsetWidth
+      height = canvas.height = canvas.offsetHeight
+    }
+
+    function initCircle(i) {
+      const x = rand(width)
+      const y = rand(height)
+      const n = simplex.noise3D(x * xOff, y * yOff, baseHue * zOff)
+      const t = rand(TAU)
+      const speed = baseSpeed + rand(rangeSpeed)
+      let hue = baseHue + n * rangeHue
+      if (palette) {
+        // pick a palette colour from the noise so neighbouring circles share colours, plus a small hue wobble
+        const c = palette[min(palette.length - 1, max(0, floor(((n + 1) / 2) * palette.length)))]
+        colours[i / propCount] = `${c.h + (random() * 10 - 5)},${c.s}%,${c.l}%`
+        hue = 0
+      }
+      props.set([x, y, speed * cos(t), speed * sin(t), 0, baseTTL + rand(rangeTTL), baseRadius + rand(rangeRadius), hue], i)
+    }
+
+    function step() {
+      ctx.clearRect(0, 0, width, height)
+      baseHue++
+      for (let i = 0; i < propsLength; i += propCount) {
+        const x = props[i], y = props[i + 1], life = props[i + 4], ttl = props[i + 5], radius = props[i + 6]
+        const alpha = fadeInOut(life, ttl)
+        ctx.fillStyle = palette
+          ? `hsla(${colours[i / propCount]},${alpha})`
+          : `hsla(${props[i + 7]},60%,30%,${alpha})`
+        ctx.beginPath()
+        ctx.arc(x, y, radius, 0, TAU)
+        ctx.fill()
+        props[i] = x + props[i + 2]
+        props[i + 1] = y + props[i + 3]
+        props[i + 4] = life + 1
+        const out = x < -radius || x > width + radius || y < -radius || y > height + radius
+        if (out || life + 1 > ttl) initCircle(i)
+      }
+    }
+
+    function warmUp() {
+      if (warmed) return
+      warmed = true
+      resize()
+      for (let i = 0; i < propsLength; i += propCount) initCircle(i)
+      // Start partway through so the first frame already has colour
+      for (let f = 0; f < 120; f++) step()
+    }
+
+    function loop() {
+      if (!inView) { running = false; return }
+      step()
+      requestAnimationFrame(loop)
+    }
+
+    function show() {
+      warmUp()
+      if (reduceMotion.matches || running) return
+      running = true
+      requestAnimationFrame(loop)
+    }
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        inView = entries[0].isIntersecting
+        if (inView) show()
+      }, { rootMargin: '200px 0px' }).observe(host)
+    } else {
+      inView = true
+      show()
+    }
+
+    let resizeTimer
+    window.addEventListener('resize', () => {
+      if (!warmed) return
+      clearTimeout(resizeTimer)
+      resizeTimer = setTimeout(() => {
+        resize()
+        if (!running) step()
+      }, 150)
+    })
   }
 
-  let resizeTimer
-  window.addEventListener('resize', () => {
-    clearTimeout(resizeTimer)
-    resizeTimer = setTimeout(() => {
-      resize()
-      if (!running) step()
-    }, 150)
+  const hero = document.querySelector('.hero')
+  if (hero) createShift(hero, 'hero-canvas', null)
+
+  document.querySelectorAll('.study').forEach((study) => {
+    const key = Object.keys(PALETTES).find((name) => study.classList.contains(name))
+    if (!key) return
+    const bg = document.createElement('div')
+    bg.className = 'study-bg'
+    bg.setAttribute('aria-hidden', 'true')
+    study.prepend(bg)
+    createShift(bg, 'study-canvas', PALETTES[key])
   })
 })()
