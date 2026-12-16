@@ -45,7 +45,7 @@
   function close(){if(closed)return;closed=1;d.classList.add('loader-done')}
   function tick(){var e=Date.now()-t0;num=num||document.querySelector('.loader-count');bar=bar||document.querySelector('.loader-line span');
   var target=ready&&e>=900?99:Math.min(90,90*(1-Math.exp(-e/600)));
-  n+=(target-n)*(ready?.18:.1);if(target===99&&n>98.4)n=99;
+  n+=(target-n)*(ready?.07:.1);if(target===99&&n>98.4)n=99;
   var v=Math.floor(n);if(v!==shown&&num){shown=v;num.textContent=v;if(bar)bar.style.transform='scaleX('+(n/99)+')'}
   if(v>=99){setTimeout(close,200);return}requestAnimationFrame(tick)}
   requestAnimationFrame(tick);
