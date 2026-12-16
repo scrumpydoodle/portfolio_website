@@ -108,3 +108,11 @@ if (scorecard) {
   scorecard.querySelector('.scorecard-close').addEventListener('click', close)
   scorecard.addEventListener('click', event => { if (event.target === scorecard) close() })
 }
+
+// Contact: "Back to top" goes to the very top of the page
+document.querySelectorAll('.site-contact-top').forEach(link => link.addEventListener('click', event => {
+  event.preventDefault()
+  scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+  const skip = document.querySelector('.skip')
+  if (skip) skip.focus({ preventScroll: true })
+}))
