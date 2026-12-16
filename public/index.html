@@ -29,7 +29,8 @@
   <style id="loader-css">
   .loader{display:none}
   html.is-loading .loader{display:grid;place-items:center;position:fixed;inset:0;z-index:100;background:#000;color:#fff;animation:loader-fallback 0s 3s forwards}
-  html.is-loading.loader-done .loader{opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s .5s;pointer-events:none}
+  html.is-loading.loader-done .loader{transform:translateY(100%);visibility:hidden;pointer-events:none;transition:transform .8s cubic-bezier(.7,0,.2,1) .35s,visibility 0s 1.15s}
+  html.is-loading.loader-done .loader-mark{opacity:0;transform:translateY(-40px);transition:opacity .4s ease,transform .5s cubic-bezier(.4,0,.2,1)}
   .loader-mark{display:grid;justify-items:center;gap:22px}
   .loader svg{width:120px;height:auto;overflow:visible}
   .loader path{fill:transparent;stroke:#fff;stroke-width:1.2;stroke-dasharray:260;stroke-dashoffset:260;animation:loader-draw 1s cubic-bezier(.6,0,.2,1) forwards,loader-fill .35s .85s ease forwards}
