@@ -67,7 +67,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 
 /* ---- Navigation bars (Dec 2026). Sizes follow apple.com's global nav (44px) and local nav (52px).
    Each page sets --accent to its main headline colour. ---- */
-:root { --accent: #fff; --edge: max(5.4vw, (100vw - var(--content)) / 2); --top: 44px; --sub: 52px; }
+:root { --accent: #fff; --edge: max(5.4vw, (100% - var(--content)) / 2); --top: 44px; --sub: 52px; }
 .site-header { background: rgba(9, 10, 12, .91); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); transition: transform .3s ease; }
 .site-header.is-hidden { transform: translateY(-100%); }
 .site-header .bar { min-height: var(--top); padding: 0 var(--edge); }
