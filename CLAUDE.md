@@ -51,4 +51,5 @@ Docs-only edits (CLAUDE.md, the guide, wrangler comments) may go straight to mai
 ## Working rules agreed with Ollie
 - He is a designer, not a developer: plain English, one step at a time, no terminal, no copy-paste code, never ask for passwords or codes, explain costs first.
 - Back up before every change. Never publish without his explicit "Publish".
+- When a task is finished (preview ready, publish verified, report done), send a notification with the PushNotification tool (short, one line, e.g. "Preview ready: new nav bars"). Ollie asked for a sound when tasks complete; true sound effects aren't possible from chat (mods only run in Claude Code / the Desktop Code tab), so this is the agreed substitute. If PushNotification isn't available, say so once.
 - Preserve design, wording, imagery, animations. Never invent experience or achievements.

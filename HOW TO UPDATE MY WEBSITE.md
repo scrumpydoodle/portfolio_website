@@ -66,6 +66,8 @@ Say **"Publish"**. That's it. Claude will:
 
 **Nothing is ever published without me saying "Publish".**
 
+When Claude finishes a task (a preview is ready, or a publish is done), it sends me a notification. It reaches my phone if I use the Claude mobile app with notifications turned on, and the sound is whatever my phone uses for Claude notifications.
+
 ---
 
 ## 5. How to go back to a previous version
