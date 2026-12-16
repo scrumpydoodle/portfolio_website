@@ -24,11 +24,37 @@
   <link rel="stylesheet" href="/recent-work.css">
   <style>:root{--accent:#ffffff}</style>
   <style>@media only screen and (max-width: 479px){.FdCeP{font-size: 33.0pt;}}@media only screen and (min-width: 480px) and (max-width: 767px){.FdCeP{font-size: 41.0pt;}}@media only screen and (min-width: 768px) and (max-width: 1279px){.FdCeP{font-size: 48.0pt;}}@media only screen and (min-width: 1280px){.FdCeP{font-size: 48.0pt;}}@media only screen and (max-width: 479px){.KB0Tx{font-size: 18.0pt;}}@media only screen and (min-width: 480px) and (max-width: 767px){.KB0Tx{font-size: 19.0pt;}}@media only screen and (min-width: 768px) and (max-width: 1279px){.KB0Tx{font-size: 20.0pt;}}@media only screen and (min-width: 1280px){.KB0Tx{font-size: 20.0pt;}}@media only screen and (max-width: 479px){.ii5VDd{font-size: 29.0pt;}}@media only screen and (min-width: 480px) and (max-width: 767px){.ii5VDd{font-size: 35.0pt;}}@media only screen and (min-width: 768px) and (max-width: 1279px){.ii5VDd{font-size: 40.0pt;}}@media only screen and (min-width: 1280px){.ii5VDd{font-size: 40.0pt;}}</style>
+  <style id="loader-css">
+  .loader{display:none}
+  html.is-loading .loader{display:grid;place-items:center;position:fixed;inset:0;z-index:100;background:#000;color:#fff;animation:loader-fallback 0s 3s forwards}
+  html.is-loading.loader-done .loader{opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s .5s;pointer-events:none}
+  .loader-mark{display:grid;justify-items:center;gap:22px}
+  .loader svg{width:120px;height:auto;overflow:visible}
+  .loader path{fill:transparent;stroke:#fff;stroke-width:1.2;stroke-dasharray:260;stroke-dashoffset:260;animation:loader-draw 1s cubic-bezier(.6,0,.2,1) forwards,loader-fill .35s .85s ease forwards}
+  .loader-line{width:120px;height:1px;background:rgba(255,255,255,.2);overflow:hidden}
+  .loader-line::after{content:"";display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:left;animation:loader-grow 1.2s cubic-bezier(.4,0,.2,1) forwards}
+  @keyframes loader-draw{to{stroke-dashoffset:0}}
+  @keyframes loader-fill{to{fill:#fff}}
+  @keyframes loader-grow{to{transform:scaleX(1)}}
+  @keyframes loader-fallback{to{opacity:0;visibility:hidden;pointer-events:none}}
+  </style>
+  <script>
+  (function(){var d=document.documentElement,s;try{s=sessionStorage}catch(e){}
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||(s&&s.getItem('ow-loader-seen')))return;
+  d.classList.add('is-loading');try{s&&s.setItem('ow-loader-seen','1')}catch(e){}
+  var t0=Date.now(),done=0;function finish(){if(done)return;done=1;setTimeout(function(){d.classList.add('loader-done')},Math.max(0,1200-(Date.now()-t0)))}
+  setTimeout(finish,2200);
+  document.addEventListener('DOMContentLoaded',function(){var img=document.querySelector('.hero img'),w=[];
+  if(document.fonts&&document.fonts.ready)w.push(document.fonts.ready);
+  if(img&&img.decode)w.push(img.decode().catch(function(){}));
+  Promise.all(w).then(finish,finish)})})();
+  </script>
   <script src="/site.js" defer></script>
   <script src="/simplex-noise.js" defer></script>
   <script src="/shift-background.js" defer></script>
 </head>
 <body>
+<div class="loader" aria-hidden="true"><div class="loader-mark"><svg viewBox="0 0 92 40"><g transform="translate(10,2) skewX(-15)"><path fill-rule="evenodd" d="M0 18A18 18 0 1 1 36 18A18 18 0 1 1 0 18M10 18A8 8 0 1 0 26 18A8 8 0 1 0 10 18"/><path d="M33 0H44L47 21L53 0H64L67 21L73 0H84L72 36H60L57 18L51 36H39Z"/></g></svg><div class="loader-line"></div></div></div>
 <a class="skip" href="#content">Skip to main content</a>
 <header class="site-header">
   <div class="bar">
