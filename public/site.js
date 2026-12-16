@@ -160,3 +160,33 @@ if (introTitle) {
   introTitle.addEventListener('pointerup', touchEnd)
   introTitle.addEventListener('pointercancel', touchEnd)
 }
+
+// Page transition: on a link to another page, the loading screen plays its exit in reverse
+// (black slides up from the bottom, 99 fades in moving down), then the next page opens and plays the exit.
+(() => {
+  const root = document.documentElement
+  const loader = document.querySelector('.loader')
+  if (!loader || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  document.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    const link = event.target.closest('a[href]')
+    if (!link || (link.target && link.target !== '_self') || link.hasAttribute('download')) return
+    const url = new URL(link.href, location.href)
+    if (url.origin !== location.origin || (url.pathname === location.pathname && url.search === location.search)) return
+    event.preventDefault()
+    const count = loader.querySelector('.loader-count')
+    const line = loader.querySelector('.loader-line span')
+    if (count) count.textContent = '99'
+    if (line) line.style.transform = 'scaleX(1)'
+    root.classList.remove('is-loading', 'loader-done')
+    root.classList.add('is-leaving')
+    try { sessionStorage.setItem('ow-transition', '1'); sessionStorage.setItem('ow-loader-seen', '1') } catch (e) {}
+    setTimeout(() => { location.href = url.href }, 1250)
+  })
+  // Coming back with the browser's Back button can restore the covered page: uncover it.
+  window.addEventListener('pageshow', event => {
+    if (!event.persisted) return
+    root.classList.remove('is-leaving')
+    try { sessionStorage.removeItem('ow-transition') } catch (e) {}
+  })
+})()
