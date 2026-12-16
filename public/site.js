@@ -162,7 +162,7 @@ if (introTitle) {
 }
 
 // Page transition: on a link to another page, the loading screen plays its exit in reverse
-// (black slides up from the bottom, 0 fades in moving down), then the next page opens, counts 0-99 and plays the exit.
+// ("page exit animation": black slides up from the bottom, 0.4s), then the next page loads at 0.41s, counts 0-99 and plays the exit.
 (() => {
   const root = document.documentElement
   const loader = document.querySelector('.loader')
@@ -181,7 +181,7 @@ if (introTitle) {
     root.classList.remove('is-loading', 'loader-done')
     root.classList.add('is-leaving')
     try { sessionStorage.setItem('ow-transition', '1'); sessionStorage.setItem('ow-loader-seen', '1') } catch (e) {}
-    setTimeout(() => { location.href = url.href }, 100)
+    setTimeout(() => { location.href = url.href }, 410)
   })
   // Coming back with the browser's Back button can restore the covered page: uncover it.
   window.addEventListener('pageshow', event => {
