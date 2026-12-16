@@ -37,6 +37,9 @@
   .loader-line span{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:left}
   html.is-leaving .loader{display:grid;place-items:center;position:fixed;inset:0;z-index:100;background:#000;color:#fff;animation:loader-in .8s cubic-bezier(.7,0,.2,1) both}
   html.is-leaving .loader-mark{animation:loader-mark-in .5s cubic-bezier(.4,0,.2,1) .7s both}
+  html.is-arriving .loader-count{font-size:0}
+  html.is-arriving .loader-count::after{content:"99";font-size:clamp(64px,10vw,128px)}
+  html.is-arriving .loader-line span{transform:scaleX(1)!important}
   @keyframes loader-in{from{transform:translateY(100%)}}
   @keyframes loader-mark-in{from{opacity:0;transform:translateY(-40px)}}
   @keyframes loader-fallback{to{opacity:0;visibility:hidden;pointer-events:none}}
@@ -45,7 +48,7 @@
   (function(){var d=document.documentElement,s;try{s=sessionStorage}catch(e){}
   var arr=0;try{arr=s&&s.getItem('ow-transition');s&&s.removeItem('ow-transition')}catch(e){}
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||(!arr&&s&&s.getItem('ow-loader-seen')))return;
-  d.classList.add('is-loading');try{s&&s.setItem('ow-loader-seen','1')}catch(e){}
+  d.classList.add('is-loading');if(arr)d.classList.add('is-arriving');try{s&&s.setItem('ow-loader-seen','1')}catch(e){}
   var t0=Date.now(),ready=0,n=0,shown=-1,closed=0,num,bar;
   function close(){if(closed)return;closed=1;d.classList.add('loader-done')}
   function tick(){var e=Date.now()-t0;num=num||document.querySelector('.loader-count');bar=bar||document.querySelector('.loader-line span');
