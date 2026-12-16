@@ -162,7 +162,7 @@ if (introTitle) {
 }
 
 // Page transition: on a link to another page, the loading screen plays its exit in reverse
-// (black slides up from the bottom, 99 fades in moving down), then the next page opens and plays the exit.
+// (black slides up from the bottom, 0 fades in moving down), then the next page opens, counts 0-99 and plays the exit.
 (() => {
   const root = document.documentElement
   const loader = document.querySelector('.loader')
@@ -176,8 +176,8 @@ if (introTitle) {
     event.preventDefault()
     const count = loader.querySelector('.loader-count')
     const line = loader.querySelector('.loader-line span')
-    if (count) count.textContent = '99'
-    if (line) line.style.transform = 'scaleX(1)'
+    if (count) count.textContent = '0'
+    if (line) line.style.transform = 'scaleX(0)'
     root.classList.remove('is-loading', 'loader-done')
     root.classList.add('is-leaving')
     try { sessionStorage.setItem('ow-transition', '1'); sessionStorage.setItem('ow-loader-seen', '1') } catch (e) {}
