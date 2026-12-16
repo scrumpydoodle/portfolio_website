@@ -83,6 +83,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 .contact:hover, .contact:focus-visible { background: #fff; color: #000; }
 .chapters { position: sticky; top: var(--top); z-index: 4; background: rgba(9, 10, 12, .92); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); border-bottom: 1px solid #ffffff29; transition: top .3s ease; }
 .chapters.is-top { top: 0; }
+.chapters.is-gone { transform: translateY(-100%); opacity: 0; visibility: hidden; pointer-events: none; }
+.chapters { transition: top .3s ease, transform .3s ease, opacity .3s ease, visibility .3s; }
 .chapters-bar { min-height: calc(var(--sub) - 1px); display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 var(--edge); }
 .chapters-title { font-size: 21px; font-weight: 700; letter-spacing: .01em; line-height: 24px; color: #fff; text-decoration: none; white-space: nowrap; }
 .chapters-links { display: flex; align-items: center; gap: clamp(16px, 2vw, 28px); }

@@ -37,10 +37,16 @@ if (chapters) {
     list.removeAttribute('data-open')
     toggle.setAttribute('aria-expanded', 'false')
   }
+  // Once the "Recent Work" heading reaches the middle of the screen, the case study is over:
+  // the section bar hides and the main header comes back.
+  const ending = [...document.querySelectorAll('main h2')].find(h => h.textContent.trim().toUpperCase() === 'RECENT WORK')
   const update = () => {
     const y = scrollY
     const stuck = marker.getBoundingClientRect().top <= header.offsetHeight
-    if (Date.now() < holdUntil) setHeader(true)
+    const past = ending && ending.getBoundingClientRect().top <= innerHeight / 2
+    chapters.classList.toggle('is-gone', !!past)
+    if (past) { setHeader(false); closeList() }
+    else if (Date.now() < holdUntil) setHeader(true)
     else if (!stuck) setHeader(false)
     else {
       if (y > lastY + 2) setHeader(true)
@@ -50,6 +56,7 @@ if (chapters) {
     const line = chapters.getBoundingClientRect().bottom + 40
     let index = -1
     targets.forEach((target, i) => { if (target && target.getBoundingClientRect().top <= line) index = i })
+    if (past) index = -1
     if (index !== current) {
       current = index
       links.forEach((link, i) => i === index ? link.setAttribute('aria-current', 'location') : link.removeAttribute('aria-current'))
