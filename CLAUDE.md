@@ -13,6 +13,8 @@ Status: LIVE since 2026-12-14 at https://oliver-wreford.owreford.workers.dev (fr
 - Publish log:
   - 2026-12-14 link-sharing previews + favicon (commit c1a79fa). Previous live version: 0d1d0eb.
   - 2026-12-16 new navigation (Apple-style header + case-study section bar), H2 sizes, text/style fixes, LinkedIn-matched job lengths, uniform Recent Work + Contact sections (commit c8016a0). Previous live version: 948dd95. Mac zip: backups/2026-12-16 Before navigation and text update.zip.
+  - 2026-12-16 Slingshot scorecard pop-up (dialog), 'Responsive Website Design' heading + 'Responsive Website' section label, homepage intro (caps, bold, outline middle, line-height 1.05, '15 years… and brands'), new Contact section on every page (commit 61a08ff). Previous live version: ffa9f64. Mac zip: backups/2026-12-16 Before scorecard intro and contact update.zip.
+- After a publish, Cloudflare can serve a mix of old and new files for ~1–2 minutes; re-check with cache-busting before reporting.
 - Pushing git tags is blocked by the session's git proxy (HTTP 403); use branches/commits as restore points instead.
 
 ## Change workflow (agreed with Ollie, follow every time)
