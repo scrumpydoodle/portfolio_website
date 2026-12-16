@@ -69,3 +69,11 @@
 .hero-jump { padding: 12px 0 14px; } /* homepage: Recent Work button sits under the intro paragraph */
 .recent-work.on-home .study { padding-block: 120px; } /* homepage: 120px above and below each project */
 @media (max-width: 760px) { .recent-work.on-home .study { padding-block: 42px; } }
+
+/* Hover focus (Dec 2026): while the mouse is over one project, the other projects' backgrounds turn solid black; they come back when it leaves. Desktop mouse/trackpad only.
+   Tablets and phones (up to 1024px wide, or touch screens): site.js adds .has-focus/.is-focus when one project fills over half the screen. */
+.study-bg::after { transition: background-color .4s ease; }
+.recent-work.has-focus .study:not(.is-focus) .study-bg::after { background-color: #000; }
+@media (hover: hover) and (pointer: fine) and (min-width: 1025px) {
+  .recent-work:has(.study:hover) .study:not(:hover) .study-bg::after { background-color: #000; }
+}
