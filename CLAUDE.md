@@ -8,9 +8,11 @@ Status: LIVE since 2026-12-14 at https://oliver-wreford.owreford.workers.dev (fr
 - Settings are pinned in wrangler.jsonc at the repo root (assets.directory = public, so docs are never served).
 - Previews: non-main branches build with `npx wrangler preview` (beta), which REQUIRES `"previews": {}` in wrangler.jsonc. Preview URL = https://<branch-name>-oliver-wreford.owreford.workers.dev (verified 2026-12-14 with branch share-preview). Preview links are unlisted, not password-protected; robots noindex stays on.
 - A leftover second Worker, `portfolio-website`, was deleted with Ollie's approval on 2026-12-14. `oliver-wreford` is the only Worker.
-- Ollie is signed in to Cloudflare in the Claude desktop app's built-in browser. To read a build log: get the build id from GitHub check-runs (`gh api repos/scrumpydoodle/portfolio_website/commits/<sha>/check-runs`), open any dash.cloudflare.com page, then fetch `/api/v4/accounts/ca6f2a39080aad18ff44b0d64e2f6df2/builds/builds/<build-id>/logs` from the page with javascript_tool.
+- Ollie is signed in to Cloudflare in the Claude desktop app's built-in browser (the sign-in can expire: it had on 2026-12-16; GitHub check-runs still show build status, and the live site can be verified directly). To read a build log: get the build id from GitHub check-runs (`gh api repos/scrumpydoodle/portfolio_website/commits/<sha>/check-runs`), open any dash.cloudflare.com page, then fetch `/api/v4/accounts/ca6f2a39080aad18ff44b0d64e2f6df2/builds/builds/<build-id>/logs` from the page with javascript_tool.
 - To check a publish: list builds with `/api/v4/accounts/ca6f2a39080aad18ff44b0d64e2f6df2/builds/workers/ee6f4fd23bdb4ff78724290d7c87a87c/builds?per_page=6` (oliver-wreford's build trigger id) from a dash.cloudflare.com page. GitHub check-runs may show only the earlier branch preview build when main is fast-forwarded to the same commit. Free plan runs one build at a time.
-- Publish log: 2026-12-14 link-sharing previews + favicon (commit c1a79fa). Previous live version: 0d1d0eb.
+- Publish log:
+  - 2026-12-14 link-sharing previews + favicon (commit c1a79fa). Previous live version: 0d1d0eb.
+  - 2026-12-16 new navigation (Apple-style header + case-study section bar), H2 sizes, text/style fixes, LinkedIn-matched job lengths, uniform Recent Work + Contact sections (commit c8016a0). Previous live version: 948dd95. Mac zip: backups/2026-12-16 Before navigation and text update.zip.
 - Pushing git tags is blocked by the session's git proxy (HTTP 403); use branches/commits as restore points instead.
 
 ## Change workflow (agreed with Ollie, follow every time)
