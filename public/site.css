@@ -26,7 +26,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 .band { background: var(--page); background-position: center; background-size: cover; }
 .band-panel { background-color: var(--panel); }
 .band-light { background-color: var(--light); }
-.row { width: min(100%, var(--content)); padding: 24px var(--gutter); margin-inline: auto; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); row-gap: 16px; }
+.row { width: min(100%, calc(var(--content) + 2 * var(--gutter))); padding: 24px var(--gutter); margin-inline: auto; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); row-gap: 16px; }
 .column { grid-column: span var(--columns); min-width: 0; padding-inline: clamp(6px, 1.1vw, 14px); }
 .block-text { padding-block: 14px; }
 .gap { min-height: 96px; }
@@ -67,7 +67,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 
 /* ---- Navigation bars (Dec 2026). Sizes follow apple.com's global nav (44px) and local nav (52px).
    Each page sets --accent to its main headline colour. ---- */
-:root { --accent: #fff; --edge: max(5.4vw, (100vw - 1560px) / 2); --top: 44px; --sub: 52px; }
+:root { --accent: #fff; --edge: max(5.4vw, (100vw - var(--content)) / 2); --top: 44px; --sub: 52px; }
 .site-header { background: rgba(9, 10, 12, .91); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); transition: transform .3s ease; }
 .site-header.is-hidden { transform: translateY(-100%); }
 .site-header .bar { min-height: var(--top); padding: 0 var(--edge); }
