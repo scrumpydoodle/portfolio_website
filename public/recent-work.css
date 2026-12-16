@@ -66,4 +66,4 @@
 .recent-work-jump { display: inline-flex; align-items: center; gap: 10px; padding: 8px 20px; border: 1px solid rgba(255, 255, 255, .38); border-radius: 40px; background: rgba(0, 0, 0, .2); font-size: 17px; font-weight: 500; line-height: 1.4; color: #fff; text-decoration: none; white-space: nowrap; transition: background-color .25s, color .25s; }
 .recent-work-jump:hover, .recent-work-jump:focus-visible { background: #fff; color: #000; }
 @media (max-width: 760px) { .recent-work-jump-wrap { margin-bottom: 32px; } }
-.hero-jump { padding-top: 12px; } /* homepage: Recent Work button sits under the intro paragraph */
+.hero-jump { padding: 12px 0 14px; } /* homepage: Recent Work button sits under the intro paragraph */
