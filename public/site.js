@@ -181,7 +181,7 @@ if (introTitle) {
     root.classList.remove('is-loading', 'loader-done')
     root.classList.add('is-leaving')
     try { sessionStorage.setItem('ow-transition', '1'); sessionStorage.setItem('ow-loader-seen', '1') } catch (e) {}
-    setTimeout(() => { location.href = url.href }, 625)
+    setTimeout(() => { location.href = url.href }, 100)
   })
   // Coming back with the browser's Back button can restore the covered page: uncover it.
   window.addEventListener('pageshow', event => {
