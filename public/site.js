@@ -54,15 +54,28 @@ if (chapters) {
       links.forEach((link, i) => i === index ? link.setAttribute('aria-current', 'location') : link.removeAttribute('aria-current'))
     }
   }
-  links.forEach(link => link.addEventListener('click', () => {
-    holdUntil = Date.now() + 1200
-    setHeader(true)
+  const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+  let release
+  links.forEach((link, i) => link.addEventListener('click', event => {
+    const target = targets[i]
+    if (!target) return
+    event.preventDefault()
     closeList()
+    setHeader(true)
+    holdUntil = Infinity
+    const stuckHeight = chapters.offsetHeight
+    const top = target.getBoundingClientRect().top + scrollY - stuckHeight - 20
+    history.replaceState(null, '', link.hash)
+    scrollTo({ top, behavior: smooth() })
+    clearTimeout(release)
+    const done = () => { clearTimeout(release); release = setTimeout(() => { holdUntil = 0; lastY = scrollY }, 150) }
+    if ('onscrollend' in window) addEventListener('scrollend', done, { once: true })
+    release = setTimeout(done, 1500)
   }))
   chapters.querySelector('.chapters-title').addEventListener('click', event => {
     event.preventDefault()
     closeList()
-    scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+    scrollTo({ top: 0, behavior: smooth() })
   })
   toggle.addEventListener('click', () => {
     const open = list.toggleAttribute('data-open')
