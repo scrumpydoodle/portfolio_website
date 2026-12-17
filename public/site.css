@@ -239,3 +239,5 @@ html:has(dialog[open]) { overflow: hidden; }
 .prose :is(h1,h2,h3,h4) + :is(p,ul,ol), .prose :is(p,ul,ol) + :is(p,ul,ol) { margin-top: var(--text-gap); }
 /* Phones: side-by-side text columns stack; without this their 16px row gap doubles the text gap. */
 @media (max-width: 760px) { .row:not(:has(> .column > .block:not(.block-text))) { row-gap: 0; } }
+/* Contact footer is a section: 120px (64px phones) top and bottom on every page. */
+.band.site-contact { padding-top: var(--section-pad); padding-bottom: var(--section-pad); }

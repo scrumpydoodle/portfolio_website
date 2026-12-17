@@ -94,7 +94,7 @@
 /* Picture and text line up along the top edge, not centred (Dec 2026). */
 .study { align-items: start; }
 /* NFL Rivals: 16px above "Mythical Games" (Dec 2026). */
-.study.nfl-rivals .brief { padding-top: 16px; }
+@media (min-width: 761px) { .study.nfl-rivals .brief { padding-top: 16px; } } /* side by side only: on phones the text sits above the picture */
 /* Drop shadow on the project picture while the mouse is over it (Dec 2026). drop-shadow follows the picture's shape,
    so the see-through NFL picture gets a shadow around its artwork, not a box. Mouse/trackpad only. */
 .recent-work .proofs { transition: filter .3s ease; }
@@ -105,3 +105,5 @@
    combines with the hover shadow on the frame. */
 .recent-work .proofs img { transition: filter .05s; }
 .recent-work .proofs:active img { filter: brightness(1.15); }
+/* Recent Work projects are sections too: same 120px (64px phones) top and bottom as every other section (Dec 2026). */
+.recent-work .study, .recent-work.on-home .study { padding-block: var(--section-pad); }
