@@ -216,3 +216,5 @@ html:has(dialog[open]) { overflow: hidden; }
 .site-contact-email:hover, .site-contact-email:focus-visible { text-decoration-color: currentColor; }
 /* Footer email darkens while the mouse button (or finger) is held on it (Dec 2026). */
 .site-contact-email:active { filter: brightness(.6); transition: filter .05s; }
+/* Slingshot case study: hero background matches slingshot.space/product-portal (Dec 2026). */
+.slingshot-hero { background: #111213 url(/assets/slingshot-hero-bg.webp) center / cover no-repeat; }
