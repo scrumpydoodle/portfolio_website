@@ -177,8 +177,9 @@
   const hero = document.querySelector('.hero')
   if (hero) createShift(hero, 'hero-canvas', null)
 
-  document.querySelectorAll('.study').forEach((study) => {
-    const key = Object.keys(PALETTES).find((name) => study.classList.contains(name))
+  // .study = Recent Work project; [data-shift] = a case-study hero with that project's background (Dec 2026)
+  document.querySelectorAll('.study, [data-shift]').forEach((study) => {
+    const key = study.dataset.shift || Object.keys(PALETTES).find((name) => study.classList.contains(name))
     if (!key) return
     const bg = document.createElement('div')
     bg.className = 'study-bg'

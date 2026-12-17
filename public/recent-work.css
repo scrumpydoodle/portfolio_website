@@ -114,3 +114,5 @@
 .store-badges .column { flex: none; padding-inline: 0; }
 .store-badges .crop { overflow: visible; }
 .store-badges img.media { width: auto !important; height: calc(17px * 1.4 + 18px); margin: 0 !important; }
+/* Case-study hero picture on its project's Recent Work background (NFL Rivals, Kingfisher; Dec 2026). */
+.shift-hero { position: relative; isolation: isolate; background: none; }
