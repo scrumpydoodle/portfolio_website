@@ -56,8 +56,7 @@
 .recent-work { overflow-x: clip; }
 .study { position: relative; isolation: isolate; }
 .study-bg { position: absolute; z-index: -1; inset: 0; clip-path: inset(0 -100vw); pointer-events: none; }
-.study-canvas { position: fixed; top: -60px; left: -60px; width: calc(100vw + 120px); height: calc(100vh + 120px); filter: blur(50px); }
-.study-bg::after { content: ""; position: absolute; top: 0; bottom: 0; left: -100vw; right: -100vw; background: rgba(0, 0, 0, .2); } /* 20% black over each project background */
+.study-canvas { position: fixed; top: -60px; left: -60px; width: calc(100vw + 120px); height: calc(100vh + 120px); filter: blur(50px) brightness(.8); transition: opacity .4s ease; } /* brightness .8 = the 20% black darkening, built into the background so its edges always match (Dec 2026) */
 .study.nfl-rivals .proofs { background: none; } /* NFL picture is see-through: let the moving background show behind it */
 
 /* "Recent Work" button in place of the section title (Dec 2026): centred pill with a down arrow; site.js scrolls to centre the first project */
@@ -72,10 +71,9 @@
 
 /* Hover focus (Dec 2026): while the mouse is over one project, the other projects' backgrounds turn solid black; they come back when it leaves. Desktop mouse/trackpad only.
    Tablets and phones (up to 1024px wide, or touch screens): site.js adds .has-focus/.is-focus when one project fills over half the screen. */
-.study-bg::after { transition: background-color .4s ease; }
-.recent-work.has-focus .study:not(.is-focus) .study-bg::after { background-color: #000; }
+.recent-work.has-focus .study:not(.is-focus) .study-canvas { opacity: 0; }
 @media (hover: hover) and (pointer: fine) and (min-width: 1025px) {
-  .recent-work:has(.study:hover) .study:not(:hover) .study-bg::after { background-color: #000; }
+  .recent-work:has(.study:hover) .study:not(:hover) .study-canvas { opacity: 0; }
 }
 /* Text never runs into the picture (Dec 2026): at least 24px between them at every width, and the project title
    shrinks to fit its column (6.8 = widest title, "B&Q/Castorama", in em) instead of spilling onto the picture. */
