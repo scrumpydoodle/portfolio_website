@@ -93,3 +93,5 @@
 .study + .study .study-bg { top: -1px; }
 /* Picture and text line up along the top edge, not centred (Dec 2026). */
 .study { align-items: start; }
+/* NFL Rivals: 16px above "Mythical Games" (Dec 2026). */
+.study.nfl-rivals .brief { padding-top: 16px; }
