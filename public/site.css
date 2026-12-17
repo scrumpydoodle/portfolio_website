@@ -228,8 +228,8 @@ html:has(dialog[open]) { overflow: hidden; }
 .band.section-end { padding-bottom: var(--section-pad); }
 .band.section-start > .row { padding-top: 0; }
 .band.section-end > .row { padding-bottom: 0; }
-.band.section-start > .row > .column > .block:first-child { padding-top: 0; }
-.band.section-end > .row > .column > .block:last-child { padding-bottom: 0; }
+.band.section-start > .row > .column > :nth-child(1 of .block) { padding-top: 0; }
+.band.section-end > .row > .column > :nth-last-child(1 of .block) { padding-bottom: 0; }
 /* text in one band followed by text in the next band: same gap as between blocks */
 .band.join-next > .row { padding-bottom: 0; }
 .band.join-prev > .row { padding-top: 0; }
@@ -237,3 +237,5 @@ html:has(dialog[open]) { overflow: hidden; }
 /* inside one text block */
 .prose + .prose { margin-top: var(--text-gap); }
 .prose :is(h1,h2,h3,h4) + :is(p,ul,ol), .prose :is(p,ul,ol) + :is(p,ul,ol) { margin-top: var(--text-gap); }
+/* Phones: side-by-side text columns stack; without this their 16px row gap doubles the text gap. */
+@media (max-width: 760px) { .row:not(:has(> .column > .block:not(.block-text))) { row-gap: 0; } }
