@@ -91,3 +91,5 @@
 /* No hairline between projects (Dec 2026): sections can meet part-way through a pixel, leaving a 1px seam of page
    black between two backgrounds. Each later project's background reaches 1px up under its neighbour to close it. */
 .study + .study .study-bg { top: -1px; }
+/* Picture and text line up along the top edge, not centred (Dec 2026). */
+.study { align-items: start; }
