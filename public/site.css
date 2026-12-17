@@ -214,3 +214,5 @@ html:has(dialog[open]) { overflow: hidden; }
 /* Footer email underlines on hover (Dec 2026); line sized to the big type. */
 .site-contact-email { text-decoration: underline transparent; text-decoration-thickness: .04em; text-underline-offset: .12em; transition: color .2s, text-decoration-color .2s; }
 .site-contact-email:hover, .site-contact-email:focus-visible { text-decoration-color: currentColor; }
+/* Footer email darkens while the mouse button (or finger) is held on it (Dec 2026). */
+.site-contact-email:active { filter: brightness(.6); transition: filter .05s; }
