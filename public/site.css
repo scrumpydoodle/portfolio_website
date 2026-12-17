@@ -218,3 +218,22 @@ html:has(dialog[open]) { overflow: hidden; }
 .site-contact-email:active { filter: brightness(.6); transition: filter .05s; }
 /* Slingshot case study: hero background matches slingshot.space/product-portal (Dec 2026). */
 .slingshot-hero { background: #111213 url(/assets/slingshot-hero-bg.webp) center / cover no-repeat; }
+/* Sections (Dec 2026, Ollie's rules): a section = a run of bands with one background; neighbours alternate black/grey.
+   Every section: exactly 120px from its edge to its first and last content (64px on phones). The old 96px spacer
+   strips (.gap) were removed from the case studies; section-start/section-end/join-* classes mark the bands.
+   Text spacing is one value everywhere: heading -> body, paragraph -> paragraph, paragraph <-> bullets. */
+:root { --section-pad: 120px; --text-gap: 28px; }
+@media (max-width: 760px) { :root { --section-pad: 64px; --text-gap: 16px; } }
+.band.section-start { padding-top: var(--section-pad); }
+.band.section-end { padding-bottom: var(--section-pad); }
+.band.section-start > .row { padding-top: 0; }
+.band.section-end > .row { padding-bottom: 0; }
+.band.section-start > .row > .column > .block:first-child { padding-top: 0; }
+.band.section-end > .row > .column > .block:last-child { padding-bottom: 0; }
+/* text in one band followed by text in the next band: same gap as between blocks */
+.band.join-next > .row { padding-bottom: 0; }
+.band.join-prev > .row { padding-top: 0; }
+.block-text { padding-block: calc(var(--text-gap) / 2); }
+/* inside one text block */
+.prose + .prose { margin-top: var(--text-gap); }
+.prose :is(h1,h2,h3,h4) + :is(p,ul,ol), .prose :is(p,ul,ol) + :is(p,ul,ol) { margin-top: var(--text-gap); }
