@@ -97,7 +97,7 @@
 .study.nfl-rivals .brief { padding-top: 16px; }
 /* Drop shadow on the project picture while the mouse is over it (Dec 2026). drop-shadow follows the picture's shape,
    so the see-through NFL picture gets a shadow around its artwork, not a box. Mouse/trackpad only. */
-.recent-work .proofs img { transition: filter .3s ease; }
+.recent-work .proofs { transition: filter .3s ease; }
 @media (hover: hover) and (pointer: fine) {
-  .recent-work .proofs:hover img { filter: drop-shadow(0 20px 32px rgba(0, 0, 0, .55)); }
+  .recent-work .proofs:hover { filter: drop-shadow(0 20px 32px rgba(0, 0, 0, .55)); }
 }
