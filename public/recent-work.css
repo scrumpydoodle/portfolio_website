@@ -90,3 +90,6 @@
 @media (max-width: 767px) { .recent-work .brief h3 { font-size: min(35pt, 100cqi / 6.8); } }
 @media (max-width: 760px) { .study, .study.flip { grid-template-columns: 100%; } }
 @media (max-width: 479px) { .recent-work .brief h3 { font-size: min(29pt, 100cqi / 6.8); } }
+/* No hairline between projects (Dec 2026): sections can meet part-way through a pixel, leaving a 1px seam of page
+   black between two backgrounds. Each later project's background reaches 1px up under its neighbour to close it. */
+.study + .study .study-bg { top: -1px; }
