@@ -107,3 +107,10 @@
 .recent-work .proofs:active img { filter: brightness(1.15); }
 /* Recent Work projects are sections too: same 120px (64px phones) top and bottom as every other section (Dec 2026). */
 .recent-work .study, .recent-work.on-home .study { padding-block: var(--section-pad); }
+/* NFL Rivals: App Store + Google Play badges the same height as the "Recent Work" pill button
+   (17px x 1.4 line + 16px padding + 2px border = 41.8px), side by side and centred (Dec 2026). */
+.store-badges .row { display: flex; justify-content: center; align-items: center; gap: 16px; flex-wrap: wrap; }
+.store-badges .column-empty { display: none; }
+.store-badges .column { flex: none; padding-inline: 0; }
+.store-badges .crop { overflow: visible; }
+.store-badges img.media { width: auto !important; height: calc(17px * 1.4 + 18px); margin: 0 !important; }
