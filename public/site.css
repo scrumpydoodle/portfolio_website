@@ -183,8 +183,8 @@ html:has(dialog[open]) { overflow: hidden; }
    outlined words fill with 70% white while the heading is hovered or touched (Dec 2026).
    The whole heading is the mask (background-clip: text): the solid words paint over it, so only the outlined words show it.
    Positioned against the heading itself, so it lines up on every line when the words wrap. site.js sets --spot-x/--spot-y and .is-lit. */
-.intro-title { background-image: radial-gradient(circle 60px at var(--spot-x, -999px) var(--spot-y, -999px), #fff, rgba(255, 255, 255, 0)); -webkit-background-clip: text; background-clip: text; }
-.intro-title.is-lit { background-image: radial-gradient(circle 60px at var(--spot-x, -999px) var(--spot-y, -999px), #fff, rgba(255, 255, 255, 0)), linear-gradient(#b7b7b7, #b7b7b7); } /* hover fill = the grey of the "I believe great design…" paragraph */
+.intro-title { background-image: radial-gradient(circle 120px at var(--spot-x, -999px) var(--spot-y, -999px), #fff, rgba(255, 255, 255, 0)); -webkit-background-clip: text; background-clip: text; }
+.intro-title.is-lit { background-image: radial-gradient(circle 120px at var(--spot-x, -999px) var(--spot-y, -999px), #fff, rgba(255, 255, 255, 0)), linear-gradient(#b7b7b7, #b7b7b7); } /* hover fill = the grey of the "I believe great design…" paragraph */
 
 /* Exactly 120px from the end of Recent Work to "For any enquiries email me at", on every page and screen size (Dec 2026) */
 .recent-work { padding-bottom: 0 !important; }
