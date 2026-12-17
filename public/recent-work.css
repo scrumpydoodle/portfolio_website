@@ -101,3 +101,7 @@
 @media (hover: hover) and (pointer: fine) {
   .recent-work .proofs:hover { filter: drop-shadow(0 20px 32px rgba(0, 0, 0, .55)); }
 }
+/* Project picture lightens slightly while being clicked or pressed (Dec 2026). On the picture itself, so it
+   combines with the hover shadow on the frame. */
+.recent-work .proofs img { transition: filter .05s; }
+.recent-work .proofs:active img { filter: brightness(1.15); }
