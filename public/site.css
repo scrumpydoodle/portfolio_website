@@ -241,9 +241,9 @@ html:has(dialog[open]) { overflow: hidden; }
 @media (max-width: 760px) { .row:not(:has(> .column > .block:not(.block-text))) { row-gap: 0; } }
 /* Contact footer is a section: 120px (64px phones) top and bottom on every page. */
 .band.site-contact { padding-top: var(--section-pad); padding-bottom: var(--section-pad); }
-/* Page titles never run off the screen: a long one-word title (B&Q/CASTORAMA) shrinks to fit its column;
-   titles that already fit keep the agreed size (Dec 2026). 7.4 = that title's width in ems. */
+/* A long one-word page title (B&Q/CASTORAMA, class .fit) shrinks to fit its column instead of running off the
+   screen; where it fits it keeps the agreed size. Other titles are unchanged (Dec 2026). 7.4 = its width in ems. */
 .page-head .prose { container-type: inline-size; }
-.prose h1.page-title, .prose h1.page-title > span { font-size: min(80pt, 100cqi / 7.4); }
-@media (max-width: 767px) { .prose h1.page-title, .prose h1.page-title > span { font-size: min(67pt, 100cqi / 7.4); } }
-@media (max-width: 479px) { .prose h1.page-title, .prose h1.page-title > span { font-size: min(51pt, 100cqi / 7.4); } }
+.prose h1.page-title.fit, .prose h1.page-title.fit > span { font-size: min(80pt, 100cqi / 7.4); }
+@media (max-width: 767px) { .prose h1.page-title.fit, .prose h1.page-title.fit > span { font-size: min(67pt, 100cqi / 7.4); } }
+@media (max-width: 479px) { .prose h1.page-title.fit, .prose h1.page-title.fit > span { font-size: min(51pt, 100cqi / 7.4); } }
