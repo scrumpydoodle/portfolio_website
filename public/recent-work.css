@@ -123,3 +123,11 @@
   .study.flip .brief { order: 0; }
   .study .brief { max-width: 680px; }
 }
+/* Desktop (1101px+): the B&Q/Castorama picture is wide and short, so its My Role text ran past it. The picture now
+   fills the text's height, trimmed evenly at the sides (Ollie chose crop, Dec 2026). Never shorter than its own
+   proportions: when the picture is the taller one it shows whole, as before. */
+@media (min-width: 1101px) {
+  .study.kingfisher .portfolio { align-self: stretch; display: flex; flex-direction: column; }
+  .study.kingfisher .proofs { flex: 1 1 auto; }
+  .study.kingfisher .proofs img { height: 100%; object-fit: cover; }
+}
