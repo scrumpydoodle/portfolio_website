@@ -94,7 +94,7 @@
 /* Picture and text line up along the top edge, not centred (Dec 2026). */
 .study { align-items: start; }
 /* NFL Rivals: 16px above "Mythical Games" (Dec 2026). */
-@media (min-width: 761px) { .study.nfl-rivals .brief { padding-top: 16px; } } /* side by side only: on phones the text sits above the picture */
+@media (min-width: 1101px) { .study.nfl-rivals .brief { padding-top: 16px; } } /* side by side only: on tablets and phones the text sits above the picture */
 /* Drop shadow on the project picture while the mouse is over it (Dec 2026). drop-shadow follows the picture's shape,
    so the see-through NFL picture gets a shadow around its artwork, not a box. Mouse/trackpad only. */
 .recent-work .proofs { transition: filter .3s ease; }
@@ -116,3 +116,10 @@
 .store-badges img.media { width: auto !important; height: calc(17px * 1.4 + 18px); margin: 0 !important; }
 /* Case-study hero picture on its project's Recent Work background (NFL Rivals, Kingfisher; Dec 2026). */
 .shift-hero { position: relative; isolation: isolate; background: none; }
+/* Tablets (761-1100px): text above the picture, as on phones, so the longer My Role text no longer runs far past
+   a small picture (Dec 2026). Text kept to a readable line length; picture full width below it. */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .study, .study.flip { grid-template-columns: 100%; row-gap: 40px; }
+  .study.flip .brief { order: 0; }
+  .study .brief { max-width: 680px; }
+}
