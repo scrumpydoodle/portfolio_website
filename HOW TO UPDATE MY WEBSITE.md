@@ -52,7 +52,7 @@ I open the link, click around, and reply with either:
 - **"Publish"** when I'm happy, or
 - **"Cancel"** to throw the draft away.
 
-Preview links aren't password-protected, but nobody will find them unless I share them.
+Preview links are switched off unless I'm reviewing a change, so earlier versions of the site stay private. Claude turns them on for a review and off again afterwards. While they're on they aren't password-protected, but nobody will find them unless I share them.
 
 ---
 
